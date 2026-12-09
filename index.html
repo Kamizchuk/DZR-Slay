@@ -3,260 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#040407">
+  <meta name="theme-color" content="#08080d">
   <title>DZR SLAY — премия DZR-World</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=MedievalSharp&display=swap">
   <style>
     :root {
       color-scheme: dark;
-      --ink: #f5f5f7;
-      --muted: #b5b5c2;
-      --ease: cubic-bezier(.16, 1, .3, 1);
+      --text: #f6f3fb;
+      --muted: #c0bbce;
+      --line: #eee7ff38;
+      --accent: #ded3ff;
+      --ease: cubic-bezier(.2,.8,.2,1);
     }
 
     * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 50% 15%, #41415a73, transparent 60%),
-        radial-gradient(circle at 85% 85%, #2d2d4159, transparent 55%),
-        radial-gradient(circle at 15% 90%, #23233766, transparent 50%),
-        #040407;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 14%, #28253c, transparent 65%), #08080d;
       background-attachment: fixed;
-      font: 600 1.18rem/1.35 "Cormorant Garamond", Georgia, serif;
+      font: 600 1.24rem/1.4 "Cormorant Garamond", Georgia, serif;
     }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom, #ffffff03 0 1px, #00000020 1px 3px
-      );
-    }
-
-    #ash {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
+    a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
-    button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 
-    .intro {
-      position: fixed;
-      inset: 0;
+    #ash { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .wrap { width: min(900px, calc(100% - 32px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
       z-index: 5;
-      width: 100%;
-      display: grid;
-      place-content: center;
-      justify-items: center;
+      background: #08080dd9;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      border: 0;
-      background: #040407b8;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      padding-block: 10px;
     }
+    .brand {
+      color: var(--muted);
+      letter-spacing: .14em;
+      text-decoration: none;
+      font-size: .85rem;
+      text-transform: uppercase;
+    }
+    #account {
+      margin-left: auto;
+      border: 1px solid #ded3ff75;
+      border-radius: 100px;
+      padding: 8px 15px;
+      background: #ded3ff18;
+      font: 600 .84rem/1.3 system-ui, sans-serif;
+    }
+    #account:hover:not(:disabled) { background: #ded3ff32; }
+    #account:disabled { opacity: .65; }
 
-    .intro:focus-visible { outline-offset: -8px; }
-    .intro strong {
-      font-size: 2.5rem;
-      text-shadow: 0 0 25px #ffffff85;
-      animation: pulse 2.6s ease-in-out infinite;
-    }
-    .intro span { color: var(--muted); letter-spacing: .4em; text-transform: uppercase; }
-    .intro:hover span { color: white; }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: .7; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 2;
-      width: min(780px, calc(100% - 28px));
-      margin: 0 auto;
-      padding: 36px 0 24px;
-    }
-
-    .entered { animation: reveal .75s var(--ease) both; }
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(24px) scale(.98); }
-      to { opacity: 1; transform: none; }
-    }
+    main { position: relative; padding-block: 24px 46px; }
 
     .glass {
       position: relative;
       overflow: hidden;
-      border: 1px solid #ffffff36;
-      border-radius: 36px;
-      background: linear-gradient(135deg, #ffffff14, #ffffff04 50%, #ffffff0d);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 30px 70px #000a, inset 0 1px 2px #ffffff82, inset 0 -2px 3px #0006;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(135deg, #ffffff17, #ffffff04 55%, #ffffff0e);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 55px #0008, inset 0 1px 1px #ffffff40;
     }
-
     .glass::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(
-        320px circle at var(--x, 50%) var(--y, 50%), #ffffff26, transparent 72%
-      );
-      transition: opacity .35s;
+      background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), #ffffff20, transparent 72%);
+      transition: opacity .25s;
     }
     .glass:hover::before { opacity: 1; }
-    .glass > * { position: relative; }
 
     .hero {
-      padding: 42px 24px 34px;
+      min-height: min(62svh, 520px);
+      display: grid;
+      place-content: center;
+      padding: 42px 24px;
       text-align: center;
-      transition: transform .22s ease-out;
     }
-
-    .corner { position: absolute; color: #ffffff60; pointer-events: none; }
-    .tl { top: 12px; left: 17px; }
-    .tr { top: 12px; right: 17px; }
-    .bl { bottom: 12px; left: 17px; }
-    .br { bottom: 12px; right: 17px; }
-
-    .eyebrow, .hint, footer { color: var(--muted); }
-    .eyebrow, .label {
-      margin: 0;
-      font-size: .84rem;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-
-    .title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(8px, 3vw, 22px);
-      margin-top: 12px;
-    }
-
-    .title span {
-      color: #ffffff80;
-      transition: transform .3s, color .3s;
-    }
-    .title:hover span { color: white; transform: rotate(90deg); }
-
+    .corner { position: absolute; color: #ffffff70; pointer-events: none; }
+    .tl { top: 14px; left: 18px; }
+    .tr { top: 14px; right: 18px; }
+    .bl { bottom: 14px; left: 18px; }
+    .br { bottom: 14px; right: 18px; }
+    .eyebrow { color: var(--muted); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; }
     h1 {
-      margin: 0;
-      color: white;
-      font: 400 clamp(2.4rem, 9vw, 5.4rem)/1 "MedievalSharp", Georgia, serif;
-      letter-spacing: .055em;
-      text-shadow: 0 4px 18px #000, 0 0 28px #ffffff59;
+      margin: 4px 0;
+      font: 400 clamp(2.5rem, 10vw, 6rem)/1 "MedievalSharp", Georgia, serif;
+      text-shadow: 0 0 32px #ded3ff73;
     }
+    .hero p { margin: 12px 0; }
+    .jump { color: var(--accent); text-underline-offset: .25em; }
 
-    .hint { margin: 14px 0 20px; }
-    .ballot { margin-top: 18px; padding: clamp(17px, 4vw, 30px); }
-    h2 { margin: 0 0 14px; font-size: 1.8rem; }
-    h3 { margin: 20px 0 0; font-size: 1.55rem; }
-    #status { margin: 4px 0 14px; min-height: 1.4em; color: var(--muted); }
+    #nominations {
+      margin-top: clamp(36px, 8vw, 76px);
+      padding: clamp(16px, 4vw, 32px);
+      scroll-margin-top: 80px;
+    }
+    h2 { margin: 0 0 16px; font-size: 2rem; }
+    h3 { margin: 24px 0 0; font-size: 1.55rem; }
+    #status { margin: 5px 0 14px; min-height: 1.4em; color: var(--muted); }
 
     .grid { display: grid; gap: 10px; }
     #categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #candidates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
     .tile {
-      position: relative;
-      overflow: hidden;
       min-width: 0;
-      min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid #ffffff2e;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #ffffff12, #ffffff04);
-      box-shadow: 0 6px 18px #0005, inset 0 1px 1px #ffffff4a;
-      text-align: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(140deg, #ffffff13, #ffffff05);
       overflow-wrap: anywhere;
-      transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+      transition: background .2s, border-color .2s, box-shadow .2s;
     }
-
-    .tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 30%, #ffffff30 50%, transparent 70%);
-      transform: translateX(-115%);
-      transition: transform .65s var(--ease);
-    }
-    .tile:hover:not(:disabled)::after { transform: translateX(115%); }
-    .tile:hover:not(:disabled) { transform: translateY(-2px); }
     .tile:hover:not(:disabled), .tile[aria-pressed="true"], .tile.chosen {
-      border-color: #e4e1ffab;
-      box-shadow: 0 0 18px #dedaff22, inset 0 1px 2px #ffffff70;
+      border-color: var(--accent);
+      background: #ded3ff20;
+      box-shadow: 0 0 18px #ded3ff24;
+    }
+    .category { display: grid; gap: 6px; min-height: 98px; text-align: left; }
+    .category small { color: var(--accent); letter-spacing: .14em; }
+    .candidate { display: grid; align-content: center; gap: 4px; min-height: 84px; }
+    .candidate span, footer { color: var(--muted); font-size: .92rem; }
+    .candidate.chosen span { color: var(--accent); }
+    footer { text-align: center; margin-top: 22px; }
+
+    .reveal-wait { opacity: 0; transform: translateY(22px); }
+    .reveal-in { animation: reveal .55s var(--ease) var(--delay, 0ms) both; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+    .reveal-wait:focus-visible, .reveal-in:focus-visible {
+      opacity: 1;
+      transform: none;
+      animation: none;
     }
 
-    #account { padding-inline: 22px; }
-    #account:disabled { opacity: .55; }
-    .candidate { display: grid; align-content: center; gap: 3px; min-height: 82px; }
-    .candidate span { font-size: .88rem; color: var(--muted); }
-    .candidate.chosen { background: #d8d3ff24; }
-    .candidate.chosen span { color: #f5eeff; }
-    footer { margin-top: 18px; text-align: center; font-size: .94rem; }
-
-    @media (max-width: 540px) {
-      .wrap { padding-top: 18px; }
-      .glass { border-radius: 26px; }
+    @media (max-width: 560px) {
       #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .glass { border-radius: 24px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal-wait { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <canvas id="ash" aria-hidden="true"></canvas>
 
-  <button id="intro" class="intro" type="button" aria-label="Открыть DZR SLAY" hidden>
-    <strong aria-hidden="true">♰</strong>
-    <span>тыкни</span>
-  </button>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">DZR-World</a>
+      <button id="account" type="button" disabled>Войти через Discord</button>
+    </div>
+  </header>
 
-  <main id="app" class="wrap">
-    <header class="glass hero">
+  <main class="wrap">
+    <section class="glass hero" aria-labelledby="title">
       <span class="corner tl" aria-hidden="true">✠</span>
       <span class="corner tr" aria-hidden="true">✠</span>
       <span class="corner bl" aria-hidden="true">✠</span>
       <span class="corner br" aria-hidden="true">✠</span>
-
       <p class="eyebrow">Премия сообщества DZR-World</p>
-      <div class="title">
-        <span aria-hidden="true">♰</span>
-        <h1 id="title" tabindex="-1">DZR SLAY</h1>
-        <span aria-hidden="true">♰</span>
-      </div>
-      <p class="hint">Четыре номинации. Один голос в каждой.</p>
-      <button id="account" class="tile" type="button" disabled>Войти через Discord</button>
-    </header>
+      <h1 id="title">DZR SLAY</h1>
+      <p>Четыре номинации. Один голос в каждой.</p>
+      <a class="jump" href="#nominations">Смотреть номинации ↓</a>
+    </section>
 
-    <section id="nominations" class="glass ballot" aria-labelledby="nominations-title">
+    <section id="nominations" class="glass" aria-labelledby="nominations-title">
       <h2 id="nominations-title">Номинации</h2>
       <div id="categories" class="grid" role="group" aria-label="Выбор номинации"></div>
       <h3 id="category-title"></h3>
-      <p id="status" role="status">Подключаем голосование…</p>
+      <p id="status" role="status">Проверяем вход…</p>
       <div id="candidates" class="grid" role="group" aria-labelledby="category-title"></div>
-      <noscript>Для входа и голосования нужно включить JavaScript.</noscript>
+      <noscript>Для голосования нужно включить JavaScript.</noscript>
     </section>
 
     <footer>DZR SLAY · DZR-World</footer>
@@ -265,6 +203,7 @@
   <script type="module">
     const SUPABASE_URL = "https://ycjerktmxpenqlrldxct.supabase.co";
     const SUPABASE_KEY = "sb_publishable_K74fTaDU9LpIzNRV4xmfxA_p_7rCvan";
+    const SITE_URL = "https://kamizchuk.github.io/DZR-Slay/";
 
     const categories = [
       { id: "zhirny", title: "Жирный года" },
@@ -280,19 +219,14 @@
     ];
 
     const $ = id => document.getElementById(id);
-    const app = $("app"), intro = $("intro"), account = $("account");
-    const tabs = $("categories"), grid = $("candidates"), status = $("status");
+    const account = $("account"), status = $("status");
+    const tabs = $("categories"), grid = $("candidates");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const query = new URLSearchParams(location.search);
-    const hash = new URLSearchParams(location.hash.slice(1));
-    const oauthError = query.has("error") || hash.has("error");
-    const returning = query.has("code") || oauthError;
-
-    let db = null, user = null, busy = true, votesLoaded = false;
+    let db = null, user = null, active = categories[0];
+    let busy = true, votesLoaded = false;
     let votes = new Map();
-    let active = categories[0];
 
-    function button(text, className) {
+    function button(className, text = "") {
       const node = document.createElement("button");
       node.type = "button";
       node.className = className;
@@ -300,22 +234,44 @@
       return node;
     }
 
-    for (const category of categories) {
-      const tab = button(category.title, "tile");
+    categories.forEach((category, i) => {
+      const tab = button("tile category");
+      const number = document.createElement("small");
+      number.textContent = String(i + 1).padStart(2, "0");
+      number.setAttribute("aria-hidden", "true");
+      const label = document.createElement("strong");
+      label.textContent = category.title;
+      tab.append(number, label);
       tab.setAttribute("aria-controls", "candidates");
-      tab.dataset.category = category.id;
+      tab.style.setProperty("--delay", `${i * 110}ms`);
       tab.addEventListener("click", () => { active = category; render(); });
       tabs.append(tab);
+    });
+
+    if ("IntersectionObserver" in window && !reduced.matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.remove("reveal-wait");
+          entry.target.classList.add("reveal-in");
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.2 });
+
+      for (const tab of tabs.children) {
+        tab.classList.add("reveal-wait");
+        observer.observe(tab);
+      }
     }
 
     function render() {
-      account.textContent = user ? "Выйти" : "Войти через Discord";
+      account.textContent = user ? "Выйти из Discord" : "Войти через Discord";
       account.disabled = !db || busy;
       $("category-title").textContent = active.title;
 
-      for (const tab of tabs.children) {
-        tab.setAttribute("aria-pressed", String(tab.dataset.category === active.id));
-      }
+      [...tabs.children].forEach((tab, i) => {
+        tab.setAttribute("aria-pressed", String(categories[i].id === active.id));
+      });
 
       const category = active;
       const picked = votes.get(category.id);
@@ -323,7 +279,7 @@
 
       for (const name of nominees) {
         const chosen = picked === name;
-        const card = button("", "tile candidate" + (chosen ? " chosen" : ""));
+        const card = button("tile candidate" + (chosen ? " chosen" : ""));
         card.disabled = busy || !user || !votesLoaded || picked !== undefined;
 
         const label = document.createElement("strong");
@@ -333,13 +289,21 @@
           : picked !== undefined ? "Голос уже отдан"
           : busy ? "Подожди…"
           : !user ? "Нужен вход через Discord"
-          : !votesLoaded ? "Голоса не загрузились"
+          : !votesLoaded ? "Голоса не загружены"
           : "Голосовать";
-
         card.append(label, caption);
         card.addEventListener("click", () => castVote(category, name));
         grid.append(card);
       }
+    }
+
+    function setUser(session) {
+      const next = session?.user ?? null;
+      if (user?.id !== next?.id) {
+        votes = new Map();
+        votesLoaded = false;
+      }
+      user = next;
     }
 
     async function loadVotes() {
@@ -356,13 +320,28 @@
       if (!confirm(`Отдать голос за ${name}?\nНоминация: ${category.title}\nИзменить голос нельзя.`)) return;
 
       busy = true;
-      status.textContent = "Сохраняем голос…";
       render();
+      status.textContent = "Сохраняем голос…";
 
       try {
+        const { data, error: sessionError } = await db.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!data.session) {
+          setUser(null);
+          status.textContent = "Сессия Discord закончилась. Войди снова через кнопку справа вверху.";
+          return;
+        }
+        if (data.session.user.id !== user.id) {
+          setUser(data.session);
+          await loadVotes();
+          status.textContent = "Аккаунт изменился. Проверь свой выбор и нажми на карточку ещё раз.";
+          return;
+        }
+
         const { error } = await db.from("dzr_votes")
           .insert({ category: category.id, candidate: name });
         if (error) throw error;
+
         votes.set(category.id, name);
         status.textContent = `Голос за ${name} принят. Номинация: «${category.title}».`;
       } catch (error) {
@@ -371,11 +350,12 @@
             await loadVotes();
             status.textContent = `В номинации «${category.title}» голос уже отдан.`;
           } catch {
-            status.textContent = "Голос уже отдан. Обнови страницу, чтобы увидеть выбор.";
+            status.textContent = "Голос уже отдан. Обнови страницу, чтобы увидеть свой выбор.";
           }
+        } else if (error.code === "42501") {
+          status.textContent = "Вход выполнен, но Supabase не разрешил записать голос. Нужно проверить правило добавления голосов.";
         } else {
-          votesLoaded = false;
-          status.textContent = "Не удалось подтвердить голос. Обнови страницу и проверь выбор.";
+          status.textContent = "Не удалось подтвердить запись голоса. Обнови страницу и проверь, появился ли «Твой голос».";
         }
       } finally {
         busy = false;
@@ -387,103 +367,126 @@
       if (!db || busy) return;
       busy = true;
       render();
+      let leaving = false;
 
       try {
         if (user) {
           const { error } = await db.auth.signOut({ scope: "local" });
           if (error) throw error;
-          user = null;
-          votes.clear();
-          votesLoaded = false;
+          setUser(null);
           status.textContent = "Войди через Discord, чтобы проголосовать.";
         } else {
+          // Вход и возврат должны происходить на одном и том же домене.
+          if (location.origin !== new URL(SITE_URL).origin) {
+            location.assign(SITE_URL);
+            leaving = true;
+            return;
+          }
+
           status.textContent = "Открываем Discord…";
-          const { error } = await db.auth.signInWithOAuth({
+          const { data, error } = await db.auth.signInWithOAuth({
             provider: "discord",
-            options: { redirectTo: new URL("./", location.href).href }
+            options: { redirectTo: SITE_URL, skipBrowserRedirect: true }
           });
-          if (error) throw error;
+          if (error || !data?.url) throw error ?? new Error("Нет адреса входа");
+          location.assign(data.url);
+          leaving = true;
         }
       } catch {
-        status.textContent = "Не удалось выполнить вход или выход. Попробуй ещё раз.";
+        status.textContent = user
+          ? "Не удалось выйти. Попробуй ещё раз."
+          : "Не удалось открыть вход через Discord. Попробуй ещё раз.";
       } finally {
-        busy = false;
-        render();
+        if (!leaving) {
+          busy = false;
+          render();
+        }
       }
     });
+
+    function clearCallback() {
+      const url = new URL(location.href);
+      for (const key of ["code", "error", "error_code", "error_description"]) {
+        url.searchParams.delete(key);
+      }
+      const fragment = new URLSearchParams(url.hash.slice(1));
+      if (fragment.has("error") || fragment.has("error_code")) url.hash = "";
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
 
     async function start() {
       render();
       try {
         if (location.protocol === "file:") {
-          status.textContent = "Это предпросмотр. Для входа открой сайт на GitHub Pages.";
+          status.textContent = "Это предпросмотр. Для входа открой опубликованный сайт.";
           return;
         }
+
+        const params = new URLSearchParams(location.search);
+        const fragment = new URLSearchParams(location.hash.slice(1));
+        const code = params.get("code");
+        const callbackError = params.has("error") || params.has("error_code")
+          || fragment.has("error") || fragment.has("error_code");
 
         const { createClient } = await import(
           "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
         );
+
         db = createClient(SUPABASE_URL, SUPABASE_KEY, {
-          auth: { flowType: "pkce" }
+          auth: {
+            flowType: "pkce",
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: false
+          }
         });
+
+        if (callbackError) {
+          clearCallback();
+          status.textContent = "Discord не завершил вход. Нажми кнопку входа и попробуй ещё раз.";
+          return;
+        }
+
+        if (code) {
+          const { data, error } = await db.auth.exchangeCodeForSession(code);
+          clearCallback();
+
+          if (error || !data.session) {
+            status.textContent = "Не удалось завершить вход. Начни вход заново с сайта и закончи его в той же вкладке.";
+            return;
+          }
+        }
 
         const { data, error } = await db.auth.getSession();
         if (error) throw error;
-        user = data.session?.user ?? null;
+        setUser(data.session);
 
-        if (user) {
-          await loadVotes();
-          status.textContent = `Вход выполнен. Твоих голосов: ${votes.size} из ${categories.length}.`;
-        } else {
-          status.textContent = returning
-            ? "Вход через Discord не завершился. Попробуй ещё раз."
+        if (!user) {
+          status.textContent = code
+            ? "Вход не сохранился. Разреши браузеру сохранять данные сайта и попробуй снова."
             : "Войди через Discord, чтобы проголосовать.";
+          return;
         }
+
+        await loadVotes();
+        status.textContent = `Вход выполнен. Твоих голосов: ${votes.size} из ${categories.length}.`;
       } catch {
         status.textContent = user
           ? "Вход выполнен, но голоса не загрузились. Обнови страницу."
-          : db
-            ? "Не удалось проверить вход. Попробуй войти через Discord ещё раз."
-            : "Не удалось подключить голосование. Проверь интернет и обнови страницу.";
+          : "Не удалось проверить вход. Обнови страницу и попробуй снова.";
       } finally {
         busy = false;
         render();
       }
     }
 
-    // Заставка показывается один раз за вкладку, но не при возврате из Discord.
-    let seen = false;
-    try { seen = sessionStorage.getItem("dzr-intro") === "1"; } catch {}
-    if (!seen && !returning) {
-      app.inert = true;
-      intro.hidden = false;
-      intro.focus();
-      intro.addEventListener("click", () => {
-        try { sessionStorage.setItem("dzr-intro", "1"); } catch {}
-        intro.hidden = true;
-        app.inert = false;
-        app.classList.add("entered");
-        $("title").focus();
-      }, { once: true });
-    }
-
-    // Блик следует за курсором; наклоняется только верхняя карточка.
     if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
       for (const panel of document.querySelectorAll(".glass")) {
         panel.addEventListener("pointermove", event => {
           const rect = panel.getBoundingClientRect();
-          const x = event.clientX - rect.left;
-          const y = event.clientY - rect.top;
-          panel.style.setProperty("--x", `${x}px`);
-          panel.style.setProperty("--y", `${y}px`);
-
-          if (panel.classList.contains("hero") && !reduced.matches) {
-            const rx = (0.5 - y / rect.height) * 5;
-            const ry = (x / rect.width - 0.5) * 5;
-            panel.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-          }
+          panel.style.setProperty("--x", `${event.clientX - rect.left}px`);
+          panel.style.setProperty("--y", `${event.clientY - rect.top}px`);
         });
-        panel.addEventListener("pointerleave", () => { panel.style.transform = ""; });
       }
     }
 
@@ -493,11 +496,9 @@
       if (!ctx) return;
 
       let width, height, frame = 0, previous = null;
-      const particles = Array.from({ length: innerWidth < 600 ? 35 : 70 }, () => ({
-        x: Math.random(), y: Math.random(),
-        radius: .5 + Math.random() * 1.4,
-        speed: .000025 + Math.random() * .00007,
-        alpha: .15 + Math.random() * .45
+      const particles = Array.from({ length: innerWidth < 600 ? 28 : 56 }, () => ({
+        x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.3,
+        speed: .000025 + Math.random() * .00006, alpha: .16 + Math.random() * .45
       }));
 
       function resize() {
@@ -516,10 +517,10 @@
         for (const p of particles) {
           p.y -= p.speed * dt;
           if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+          ctx.fillStyle = `rgba(230,220,255,${p.alpha})`;
           ctx.beginPath();
-          ctx.fillStyle = `rgba(225, 225, 245, ${p.alpha})`;
-          ctx.arc(p.x * width + Math.sin(time / 2200 + p.x * 12) * 8,
-            p.y * height, p.radius, 0, Math.PI * 2);
+          ctx.arc(p.x * width + Math.sin(time / 2100 + p.x * 12) * 8,
+            p.y * height, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
         frame = requestAnimationFrame(draw);
@@ -528,8 +529,8 @@
       function sync() {
         cancelAnimationFrame(frame);
         previous = null;
-        if (document.hidden || reduced.matches) ctx.clearRect(0, 0, width, height);
-        else frame = requestAnimationFrame(draw);
+        ctx.clearRect(0, 0, width, height);
+        if (!document.hidden && !reduced.matches) frame = requestAnimationFrame(draw);
       }
 
       resize();
