@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130f19">
+  <title>DZR SLAY — премия DZR-World</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #130f19;
+      --panel: #211827;
+      --gold: #f6d18a;
+      --ink: #fff4e9;
+      --muted: #cec0d0;
+      --line: #55415b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    .wrap { width: min(1060px, calc(100% - 32px)); margin-inline: auto; }
+    header .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 16px;
+    }
+    .brand, .eyebrow {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:disabled { cursor: default; }
+    button:focus-visible { outline: 3px solid #daa9ff; outline-offset: 4px; }
+    #account {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: var(--gold);
+      color: #221429;
+      font-weight: 750;
+    }
+    #account:disabled { opacity: .65; }
+    .hero {
+      padding: clamp(54px, 10vw, 118px) 16px;
+      text-align: center;
+      border-block: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0%, #623568 0%, transparent 72%),
+        linear-gradient(145deg, #251630, var(--bg));
+    }
+    h1 {
+      margin: .1em 0;
+      color: var(--gold);
+      font: 800 clamp(3.3rem, 12vw, 8rem)/1 Georgia, serif;
+      text-shadow: 0 6px 36px #e4a64838;
+    }
+    .hero p:last-child, footer, #status { color: var(--muted); }
+    main { padding-block: 26px 52px; }
+    #status { min-height: 1.5em; }
+    #categories { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab, .candidate {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .tab { padding: 9px 13px; }
+    .tab[aria-pressed="true"], .candidate.chosen {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .tab:hover, .candidate:hover:not(:disabled) { border-color: var(--gold); }
+    h2 { margin: 28px 0 14px; }
+    #candidates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 12px;
+    }
+    .candidate {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 8px;
+      min-height: 122px;
+      padding: 12px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .badge {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #3b254a;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .caption { color: var(--muted); font-size: .8rem; }
+    .chosen .caption { color: var(--gold); }
+    footer { padding-block: 20px; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="brand">DZR-World</span>
+      <button id="account" type="button" disabled>Войти через Discord</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Премия сообщества</p>
+    <h1>DZR SLAY</h1>
+    <p>Четыре номинации. В каждой — один голос.</p>
+  </section>
+
+  <main class="wrap">
+    <p id="status" role="status">Подключение…</p>
+    <nav id="categories" aria-label="Номинации"></nav>
+    <section aria-labelledby="category-title">
+      <h2 id="category-title"></h2>
+      <div id="candidates"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">DZR SLAY · Премия сервера DZR-World</footer>
+  <noscript>Для голосования включи JavaScript в браузере.</noscript>
+
+  <script type="module">
+    // Вставь сюда URL проекта и его публичный ключ из Supabase.
+    const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+    const SUPABASE_KEY = "YOUR-PUBLISHABLE-KEY";
+
+    const categories = [
+      { id: "zhirny", title: "Жирный года" },
+      { id: "woman", title: "Женщина года" },
+      { id: "cs", title: "Лучший ксер" },
+      { id: "dota", title: "Лучший дотер" }
+    ];
+
+    const nominees = [
+      "Derz0nk", "Bezsoff", "Lev", "Туалетный воитель",
+      "тыща ебаная (kamizchuk)", "xx_mops_xx", "ceed", "happy",
+      "chigiri", "xzontik", "клюква", "zloyshyrik1",
+      "Fluffy KWACH", "KINA"
+    ];
+
+    const $ = id => document.getElementById(id);
+    const account = $("account");
+    const status = $("status");
+    const tabs = $("categories");
+    const grid = $("candidates");
+
+    let active = categories[0];
+    let db = null;
+    let user = null;
+    let votes = new Map();
+    let busy = false;
+    let votesLoaded = false;
+
+    for (const category of categories) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tab";
+      button.textContent = category.title;
+      button.dataset.category = category.id;
+      button.addEventListener("click", () => {
+        active = category;
+        render();
+      });
+      tabs.append(button);
+    }
+
+    function render() {
+      account.textContent = user ? "Выйти" : "Войти через Discord";
+      account.disabled = !db || busy;
+      $("category-title").textContent = active.title;
+
+      for (const tab of tabs.children) {
+        tab.setAttribute("aria-pressed", String(tab.dataset.category === active.id));
+      }
+
+      const category = active;
+      const picked = votes.get(category.id);
+      grid.replaceChildren();
+
+      for (const name of nominees) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = name === picked ? "candidate chosen" : "candidate";
+        card.disabled = !user || !votesLoaded || busy || picked !== undefined;
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = Array.from(name)[0].toUpperCase();
+
+        const label = document.createElement("strong");
+        label.textContent = name;
+
+        const caption = document.createElement("span");
+        caption.className = "caption";
+        caption.textContent = name === picked ? "Твой голос"
+          : picked !== undefined ? "Голос уже отдан"
+          : user ? "Голосовать" : "Нужен вход через Discord";
+
+        card.append(badge, label, caption);
+        card.addEventListener("click", () => vote(category, name));
+        grid.append(card);
+      }
+    }
+
+    async function loadVotes() {
+      const { data, error } = await db.from("dzr_votes").select("category,candidate");
+      if (error) throw error;
+      votes = new Map(data.map(row => [row.category, row.candidate]));
+      votesLoaded = true;
+    }
+
+    async function vote(category, name) {
+      if (!user || busy || !votesLoaded || votes.has(category.id)) return;
+      if (!window.confirm(`Отдать голос за ${name}?\nНоминация: ${category.title}\nИзменить голос нельзя.`)) return;
+
+      busy = true;
+      render();
+      status.textContent = "Сохраняю голос…";
+
+      try {
+        const { error } = await db.from("dzr_votes").insert({
+          category: category.id,
+          candidate: name
+        });
+        if (error) throw error;
+        votes.set(category.id, name);
+        status.textContent = `Голос за ${name} принят. Номинация: «${category.title}».`;
+      } catch (error) {
+        if (error.code === "23505") {
+          votesLoaded = false;
+          try {
+            await loadVotes();
+            status.textContent = `В номинации «${category.title}» ты уже голосовал.`;
+          } catch {
+            status.textContent = "Голос уже был отдан. Обнови страницу, чтобы увидеть выбор.";
+          }
+        } else {
+          status.textContent = "Не удалось подтвердить голос. Обнови страницу и проверь свой выбор.";
+        }
+      } finally {
+        busy = false;
+        render();
+      }
+    }
+
+    account.addEventListener("click", async () => {
+      if (!db || busy) return;
+      busy = true;
+      render();
+
+      try {
+        if (!user) {
+          const { error } = await db.auth.signInWithOAuth({
+            provider: "discord",
+            options: { redirectTo: new URL("./", location.href).href }
+          });
+          if (error) throw error;
+          return;
+        }
+
+        const { error } = await db.auth.signOut({ scope: "local" });
+        if (error) throw error;
+        user = null;
+        votes.clear();
+        votesLoaded = false;
+        status.textContent = "Войди через Discord, чтобы проголосовать.";
+      } catch {
+        status.textContent = "Не удалось завершить вход или выход. Попробуй ещё раз.";
+      } finally {
+        busy = false;
+        render();
+      }
+    });
+
+    async function start() {
+      render();
+
+      if (location.protocol === "file:" || SUPABASE_KEY === "YOUR-PUBLISHABLE-KEY") {
+        status.textContent = "Предпросмотр. Голосование заработает после подключения Supabase и публикации сайта.";
+        return;
+      }
+
+      const query = new URLSearchParams(location.search);
+      const returningFromDiscord = query.has("code") || query.has("error");
+
+      busy = true;
+      try {
+        const { createClient } = await import(
+          "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+        );
+        db = createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { flowType: "pkce" }
+        });
+
+        const { data, error } = await db.auth.getSession();
+        if (error) throw error;
+        user = data.session?.user ?? null;
+
+        if (user) {
+          await loadVotes();
+          status.textContent = `Вход выполнен. Твоих голосов: ${votes.size} из ${categories.length}.`;
+        } else {
+          status.textContent = returningFromDiscord
+            ? "Вход через Discord не завершился. Попробуй войти ещё раз."
+            : "Войди через Discord, чтобы проголосовать.";
+        }
+      } catch {
+        status.textContent = user
+          ? "Не удалось загрузить твои голоса. Обнови страницу."
+          : "Не удалось подключиться. Проверь настройки Supabase и обнови страницу.";
+      } finally {
+        busy = false;
+        render();
+      }
+    }
+
+    start();
+  </script>
+</body>
+</html>
