@@ -503,63 +503,97 @@
       color: var(--muted);
     }
 
+    /* Витрина кандидатов в стиле карусели (по 3 на страницу) */
+    .cand-carousel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
     #candidates {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 18px;
+      align-items: stretch;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 36px 20px;
-      border-radius: 16px;
+      padding: 42px 20px;
+      border-radius: 18px;
       border: 1px dashed rgba(125, 211, 252, 0.28);
       background: rgba(8, 17, 32, 0.6);
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
-    /* Карточка кандидата с аватаром */
     .candidate {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
-      min-height: 84px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      background: linear-gradient(145deg, rgba(16, 33, 60, 0.85), rgba(7, 15, 28, 0.92));
-      text-align: left;
+      justify-content: space-between;
+      text-align: center;
+      padding: 24px 18px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 25%, rgba(56, 189, 248, 0.16), transparent 70%),
+        linear-gradient(180deg, rgba(16, 33, 60, 0.88) 0%, rgba(6, 13, 25, 0.96) 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(186, 230, 253, 0.14);
       overflow-wrap: break-word;
       word-break: normal;
-      transition: transform .2s var(--ease), border-color .2s, box-shadow .2s, background .2s;
+      transition: transform .25s var(--ease), border-color .25s, box-shadow .25s, background .25s;
+      animation: cardFadeIn .35s var(--ease);
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .candidate:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
       border-color: var(--ice-bright);
-      background: linear-gradient(145deg, rgba(24, 52, 92, 0.92), rgba(11, 24, 44, 0.96));
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.28);
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 25%, rgba(56, 189, 248, 0.3), transparent 72%),
+        linear-gradient(180deg, rgba(22, 48, 86, 0.94) 0%, rgba(9, 20, 38, 0.98) 100%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.35);
     }
     .candidate.chosen {
       border-color: #bae6fd;
-      background: linear-gradient(145deg, rgba(14, 116, 144, 0.55), rgba(10, 26, 48, 0.95));
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(186, 230, 253, 0.2);
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 25%, rgba(56, 189, 248, 0.38), transparent 72%),
+        linear-gradient(180deg, rgba(14, 116, 144, 0.58) 0%, rgba(8, 22, 42, 0.96) 100%);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.42), inset 0 0 18px rgba(186, 230, 253, 0.22);
     }
 
+    .cand-avatar-frame {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 16px;
+      padding: 4px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #bae6fd 0%, #38bdf8 45%, #075985 100%);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      transition: transform .25s var(--ease), box-shadow .25s;
+    }
+    .candidate:hover:not(:disabled) .cand-avatar-frame {
+      transform: scale(1.04);
+      box-shadow: 0 0 32px rgba(186, 230, 253, 0.6);
+    }
     .cand-avatar {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid rgba(186, 230, 253, 0.35);
-      background: linear-gradient(135deg, #1e3a5f, #091322);
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #173052, #07101f);
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 1rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.8rem;
       color: var(--ice-bright);
       overflow: hidden;
     }
@@ -573,24 +607,73 @@
     .cand-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      min-width: 0;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
     }
     .cand-info strong {
-      font-size: 0.96rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.08rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
       color: var(--text);
       line-height: 1.25;
+      min-height: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .cand-info span {
+    .cand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: rgba(56, 189, 248, 0.12);
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      color: var(--ice-bright);
+      transition: background .2s, border-color .2s;
+    }
+    .candidate:hover:not(:disabled) .cand-pill {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border-color: #e0f2fe;
+      color: #fff;
+    }
+    .candidate.chosen .cand-pill {
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
+      border-color: #ffffff;
+      color: #fff;
+    }
+    .candidate:disabled:not(.chosen) .cand-pill {
+      opacity: 0.65;
       color: var(--muted);
     }
-    .candidate.chosen .cand-info span {
-      color: #bae6fd;
+
+    .cand-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .cand-controls.hidden {
+      display: none;
+    }
+    .cand-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .cand-dots.hidden {
+      display: none;
     }
 
     /* Блок "О премии" */
@@ -851,7 +934,31 @@
           <p id="status" role="status">Проверяем вход…</p>
         </div>
 
-        <div id="candidates" role="group" aria-labelledby="category-title"></div>
+        <div class="cand-carousel-wrap">
+          <div id="candidates" role="group" aria-labelledby="category-title"></div>
+
+          <div class="cand-controls" id="cand-controls">
+            <button type="button" class="arrow-crystal" id="prev-cand" aria-label="Предыдущие участники">
+              <svg viewBox="0 0 44 38" width="44" height="38" aria-hidden="true">
+                <polygon points="36,4 16,19 36,34 24,34 4,19 24,4" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.4"/>
+                <polygon points="40,10 28,19 40,28 32,28 20,19 32,10" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.2"/>
+              </svg>
+            </button>
+
+            <div class="carousel-counter" id="cand-counter" aria-live="polite">
+              <strong>01</strong> / 01
+            </div>
+
+            <button type="button" class="arrow-crystal" id="next-cand" aria-label="Следующие участники">
+              <svg viewBox="0 0 44 38" width="44" height="38" aria-hidden="true">
+                <polygon points="8,4 28,19 8,34 20,34 40,19 20,4" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.4"/>
+                <polygon points="4,10 16,19 4,28 12,28 24,19 12,10" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.2"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="cand-dots" id="cand-dots" role="tablist" aria-label="Страницы участников"></div>
+        </div>
         <noscript>Для голосования нужно включить JavaScript.</noscript>
       </div>
     </section>
@@ -1018,7 +1125,7 @@
         { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
         { name: "Tarelixx", photo: "avatars/tarelix.png" },
         { name: "Donk", photo: "avatars/Банан.png" },
-        { name: "Туалетный воитель", photo: "" },
+        { name: "Туалетный воитель", photo: "avatars/7!.png" },
         { name: "chigiri", photo: "avatars/Chigiri.png" },
         { name: "Lak3r", photo: "avatars/lak3r.png" },
         { name: "XzonTik", photo: "avatars/xzontix.png" },
@@ -1050,12 +1157,16 @@
     const account = $("account"), status = $("status");
     const stage = $("carousel-stage"), dotsWrap = $("carousel-dots");
     const counter = $("carousel-counter"), grid = $("candidates");
+    const candControls = $("cand-controls"), candCounter = $("cand-counter"), candDots = $("cand-dots");
     const modal = $("confirm-modal");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
     /* Открываем по умолчанию CS 2, где уже заполнены участники */
     let activeIndex = categories.findIndex(c => c.id === "cs2");
     if (activeIndex < 0) activeIndex = 0;
+
+    const CANDS_PER_PAGE = 3;
+    let candPage = 0;
 
     let db = null, user = null;
     let busy = true, authBusy = false, votesLoaded = false;
@@ -1071,6 +1182,14 @@
     function setIndex(nextIndex) {
       const total = categories.length;
       activeIndex = ((nextIndex % total) + total) % total;
+      candPage = 0;
+      render();
+    }
+
+    function setCandPage(nextPage) {
+      const list = nomineesByCategory[categories[activeIndex].id] || [];
+      const totalPages = Math.max(1, Math.ceil(list.length / CANDS_PER_PAGE));
+      candPage = ((nextPage % totalPages) + totalPages) % totalPages;
       render();
     }
 
@@ -1097,6 +1216,8 @@
 
     $("prev-nom").addEventListener("click", () => setIndex(activeIndex - 1));
     $("next-nom").addEventListener("click", () => setIndex(activeIndex + 1));
+    $("prev-cand").addEventListener("click", () => setCandPage(candPage - 1));
+    $("next-cand").addEventListener("click", () => setCandPage(candPage + 1));
 
     /* Поддержка свайпов на телефоне и стрелок клавиатуры */
     let touchStartX = 0;
@@ -1107,6 +1228,17 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 42) {
         setIndex(activeIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    let candTouchStartX = 0;
+    grid.addEventListener("touchstart", e => {
+      candTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    grid.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - candTouchStartX;
+      if (Math.abs(dx) > 48) {
+        setCandPage(candPage + (dx < 0 ? 1 : -1));
       }
     }, { passive: true });
 
@@ -1203,24 +1335,54 @@
         dot.classList.toggle("voted", votes.has(categories[i].id));
       });
 
-      /* Рендер списка кандидатов для выбранной номинации */
+      /* Рендер витрины кандидатов (по 3 участника на страницу) */
       const picked = votes.get(active.id);
       const list = nomineesByCategory[active.id] || [];
       grid.replaceChildren();
+      candDots.replaceChildren();
 
       if (list.length === 0) {
+        candControls.classList.add("hidden");
+        candDots.classList.add("hidden");
         const empty = el("div", "empty-state", "Список номинантов в этой категории скоро появится.");
         grid.append(empty);
         return;
       }
 
-      for (const nominee of list) {
+      const totalPages = Math.max(1, Math.ceil(list.length / CANDS_PER_PAGE));
+      if (candPage >= totalPages) candPage = 0;
+
+      const showPagination = totalPages > 1;
+      candControls.classList.toggle("hidden", !showPagination);
+      candDots.classList.toggle("hidden", !showPagination);
+
+      const pageCurStr = String(candPage + 1).padStart(2, "0");
+      const pageTotStr = String(totalPages).padStart(2, "0");
+      candCounter.innerHTML = `<strong>${pageCurStr}</strong> / ${pageTotStr}`;
+
+      for (let p = 0; p < totalPages; p++) {
+        const dot = el("button", "carousel-dot");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Страница ${p + 1}`);
+        dot.setAttribute("aria-current", String(p === candPage));
+        const pageSlice = list.slice(p * CANDS_PER_PAGE, (p + 1) * CANDS_PER_PAGE);
+        if (picked && pageSlice.some(n => n.name === picked)) {
+          dot.classList.add("voted");
+        }
+        dot.addEventListener("click", () => setCandPage(p));
+        candDots.append(dot);
+      }
+
+      const visibleNominees = list.slice(candPage * CANDS_PER_PAGE, (candPage + 1) * CANDS_PER_PAGE);
+
+      for (const nominee of visibleNominees) {
         const name = nominee.name;
         const chosen = picked === name;
         const card = el("button", "candidate" + (chosen ? " chosen" : ""));
         card.type = "button";
         card.disabled = busy || !user || !votesLoaded || picked !== undefined;
 
+        const frame = el("div", "cand-avatar-frame");
         const avatar = el("div", "cand-avatar");
         if (nominee.photo) {
           const img = document.createElement("img");
@@ -1235,10 +1397,11 @@
         } else {
           avatar.textContent = name.slice(0, 2).toUpperCase();
         }
+        frame.append(avatar);
 
         const info = el("div", "cand-info");
         const label = el("strong", "", name);
-        const caption = el("span", "",
+        const pill = el("span", "cand-pill",
           chosen ? "❄ Твой голос"
           : picked !== undefined ? "Голос уже отдан"
           : busy ? "Загрузка…"
@@ -1246,8 +1409,8 @@
           : !votesLoaded ? "Голоса не загружены"
           : "Отдать голос"
         );
-        info.append(label, caption);
-        card.append(avatar, info);
+        info.append(label, pill);
+        card.append(frame, info);
         card.addEventListener("click", () => castVote(active, nominee));
         grid.append(card);
       }
