@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070403">
+  <meta name="theme-color" content="#040810">
   <title>DZR SLAY — Главная премия сообщества DZR-World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,17 +11,17 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #060302;
-      --surface: #120804;
-      --surface-2: #1c0c06;
-      --text: #fff7f0;
-      --muted: #b89b88;
-      --amber: #ff6a00;
-      --amber-bright: #ffb347;
-      --amber-deep: #b82900;
-      --gold: #f5b971;
-      --line: rgba(255, 122, 26, 0.24);
-      --line-strong: rgba(255, 166, 77, 0.72);
+      --bg: #040810;
+      --surface: #091220;
+      --surface-2: #0f1d33;
+      --text: #f2f8ff;
+      --muted: #8ea9c9;
+      --ice: #38bdf8;
+      --ice-bright: #bae6fd;
+      --ice-deep: #0369a1;
+      --frost: #7dd3fc;
+      --line: rgba(125, 211, 252, 0.22);
+      --line-strong: rgba(186, 230, 253, 0.72);
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
 
@@ -39,10 +39,10 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
     button:disabled { cursor: default; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--amber-bright); outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ice-bright); outline-offset: 3px; }
 
-    /* Фоновые частицы искр */
-    #embers {
+    /* Фоновый снегопад и ледяная пыль */
+    #snow {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -51,16 +51,16 @@
       z-index: 2;
     }
 
-    /* Шапка в стиле Winline SLAY */
+    /* Шапка */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 20;
-      background: linear-gradient(180deg, rgba(6, 3, 2, 0.94) 0%, rgba(6, 3, 2, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(4, 8, 16, 0.94) 0%, rgba(4, 8, 16, 0.78) 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 115, 20, 0.16);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
     }
     .topbar-inner {
       max-width: 1320px;
@@ -79,9 +79,9 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 240, 228, 0.76);
+      color: rgba(235, 246, 255, 0.78);
     }
-    .nav-links a:hover { color: var(--amber-bright); }
+    .nav-links a:hover { color: var(--ice-bright); }
 
     /* Центральная капсула бренда */
     .brand-pill {
@@ -90,9 +90,9 @@
       gap: 10px;
       padding: 5px 8px 5px 16px;
       border-radius: 999px;
-      border: 2px solid var(--amber);
-      background: rgba(14, 6, 3, 0.9);
-      box-shadow: 0 0 22px rgba(255, 94, 0, 0.45), inset 0 0 10px rgba(255, 106, 0, 0.25);
+      border: 2px solid var(--ice);
+      background: rgba(6, 14, 26, 0.92);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.42), inset 0 0 10px rgba(56, 189, 248, 0.25);
       font-weight: 900;
       font-style: italic;
       font-size: 0.92rem;
@@ -103,14 +103,14 @@
     }
     .brand-pill:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(255, 120, 20, 0.7);
+      box-shadow: 0 0 30px rgba(125, 211, 252, 0.7);
     }
     .brand-dot {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffc978, #ff5500 70%, #991f00);
-      box-shadow: 0 0 10px #ff6a00;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8 65%, #0369a1);
+      box-shadow: 0 0 10px #38bdf8;
     }
 
     .topbar-right {
@@ -122,8 +122,8 @@
     #account {
       padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 145, 56, 0.55);
-      background: linear-gradient(180deg, rgba(255, 106, 0, 0.22), rgba(184, 41, 0, 0.18));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(3, 105, 161, 0.18));
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -132,16 +132,16 @@
       transition: background .2s, border-color .2s, box-shadow .2s;
     }
     #account:hover:not(:disabled) {
-      border-color: var(--amber-bright);
-      background: linear-gradient(180deg, rgba(255, 120, 20, 0.42), rgba(200, 48, 0, 0.35));
-      box-shadow: 0 0 20px rgba(255, 106, 0, 0.45);
+      border-color: var(--ice-bright);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.42), rgba(3, 105, 161, 0.35));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
     }
     #account:disabled { opacity: 0.6; }
 
-    /* HERO секция с каньоном и центральным кристаллом */
+    /* HERO секция с ледяным ущельем и центральным кристаллом */
     .hero {
       position: relative;
-      min-height: 92svh;
+      min-height: 90svh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -149,12 +149,11 @@
       text-align: center;
       padding: 110px 20px 80px;
       background:
-        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255, 118, 22, 0.88) 0%, rgba(217, 56, 0, 0.56) 36%, rgba(64, 14, 4, 0.45) 66%, #060302 100%),
-        linear-gradient(180deg, #1b0702 0%, #060302 100%);
+        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(56, 189, 248, 0.68) 0%, rgba(14, 116, 144, 0.46) 36%, rgba(8, 25, 48, 0.5) 66%, #040810 100%),
+        linear-gradient(180deg, #071426 0%, #040810 100%);
       overflow: hidden;
     }
 
-    /* Силуэты скал каньона по краям */
     .canyon-silhouette {
       position: absolute;
       inset: 0;
@@ -173,12 +172,11 @@
       max-width: 820px;
     }
 
-    /* Центральный кристалл за заголовком */
     .crystal-emblem {
       position: relative;
       width: min(440px, 86vw);
       margin-bottom: -44px;
-      filter: drop-shadow(0 0 42px rgba(255, 115, 0, 0.75));
+      filter: drop-shadow(0 0 42px rgba(56, 189, 248, 0.75));
       animation: floatCrystal 6s ease-in-out infinite;
     }
     @keyframes floatCrystal {
@@ -194,9 +192,9 @@
       gap: 8px;
       padding: 5px 12px 5px 18px;
       border-radius: 999px;
-      border: 2.5px solid #ff7b1c;
-      background: rgba(20, 7, 2, 0.86);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 115, 0, 0.65);
+      border: 2.5px solid #38bdf8;
+      background: rgba(5, 14, 28, 0.88);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 24px rgba(56, 189, 248, 0.65);
       font-weight: 900;
       font-style: italic;
       font-size: clamp(0.85rem, 2vw, 1.15rem);
@@ -223,34 +221,24 @@
       text-transform: uppercase;
       color: #fff;
       text-shadow:
-        0 4px 0 #d44d00,
+        0 4px 0 #0284c7,
         0 10px 28px rgba(0, 0, 0, 0.85),
-        0 0 50px rgba(255, 190, 110, 0.9);
+        0 0 50px rgba(186, 230, 253, 0.95);
       transform: skewX(-6deg);
     }
 
     .hero-subtitle {
-      margin: 18px 0 8px;
+      margin: 20px 0 30px;
       font-family: "Cinzel", Georgia, serif;
       font-weight: 700;
       font-size: clamp(1.1rem, 2.8vw, 1.65rem);
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #fff5eb;
+      color: #e0f2fe;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
 
-    .hero-date {
-      margin: 4px 0 26px;
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1rem, 2.2vw, 1.35rem);
-      letter-spacing: 0.34em;
-      color: #ffd8b5;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Скошенная кристаллическая кнопка в стиле "КУПИТЬ БИЛЕТ" */
+    /* Скошенная ледяная кнопка */
     .crystal-cta {
       position: relative;
       display: inline-flex;
@@ -262,16 +250,16 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #fff;
-      background: linear-gradient(180deg, #ff8c24 0%, #e03e00 52%, #9c1d00 100%);
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
       clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-      box-shadow: 0 0 32px rgba(255, 102, 0, 0.65);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.65);
       transition: transform .2s var(--ease), filter .2s;
     }
     .crystal-cta::before {
       content: "";
       position: absolute;
       inset: 2px;
-      background: linear-gradient(180deg, rgba(255, 210, 140, 0.35), transparent 45%, rgba(0, 0, 0, 0.35));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 45%, rgba(0, 0, 0, 0.3));
       clip-path: polygon(13px 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0% 50%);
       pointer-events: none;
     }
@@ -298,11 +286,11 @@
       font-size: clamp(1.75rem, 4vw, 2.7rem);
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffe3c2 0%, #ff8a2b 58%, #c94400 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 58%, #0284c7 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 4px 18px rgba(255, 102, 0, 0.25));
+      filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.28));
     }
 
     .section-lead {
@@ -314,7 +302,7 @@
       line-height: 1.5;
     }
 
-    /* Витрина 4 номинаций с кристаллическими иконками (как на 2 скриншоте) */
+    /* Витрина 4 номинаций с ледяными кристаллическими иконками */
     #categories {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -331,20 +319,20 @@
       gap: 14px;
       padding: 22px 14px 20px;
       border-radius: 18px;
-      border: 1px solid rgba(255, 122, 26, 0.2);
-      background: radial-gradient(circle at 50% 25%, rgba(255, 106, 0, 0.11), rgba(14, 6, 3, 0.88) 72%);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.12), rgba(7, 15, 28, 0.9) 72%);
       text-align: center;
       transition: transform .25s var(--ease), border-color .25s, box-shadow .25s, background .25s;
     }
     .nom-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 155, 66, 0.55);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 26px rgba(255, 102, 0, 0.22);
+      border-color: rgba(186, 230, 253, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 26px rgba(56, 189, 248, 0.22);
     }
     .nom-card[aria-pressed="true"] {
-      border-color: var(--amber-bright);
-      background: radial-gradient(circle at 50% 25%, rgba(255, 128, 26, 0.26), rgba(24, 9, 4, 0.96) 76%);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 115, 0, 0.38);
+      border-color: var(--ice-bright);
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.26), rgba(11, 24, 44, 0.96) 76%);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8), 0 0 32px rgba(56, 189, 248, 0.38);
     }
 
     .nom-icon {
@@ -352,13 +340,13 @@
       height: 104px;
       display: grid;
       place-items: center;
-      filter: drop-shadow(0 8px 18px rgba(255, 94, 0, 0.35));
+      filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.35));
       transition: transform .3s var(--ease), filter .3s;
     }
     .nom-card:hover .nom-icon,
     .nom-card[aria-pressed="true"] .nom-icon {
       transform: scale(1.06);
-      filter: drop-shadow(0 10px 24px rgba(255, 136, 30, 0.65));
+      filter: drop-shadow(0 10px 24px rgba(125, 211, 252, 0.65));
     }
 
     .nom-title {
@@ -367,11 +355,11 @@
       font-size: 1.05rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #f6b36b;
+      color: #7dd3fc;
       line-height: 1.25;
     }
     .nom-card[aria-pressed="true"] .nom-title {
-      color: #fff2e2;
+      color: #f0f9ff;
     }
 
     .nom-badge {
@@ -386,17 +374,17 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .nom-card.voted .nom-badge {
-      background: rgba(255, 122, 26, 0.2);
-      border-color: rgba(255, 166, 77, 0.55);
-      color: #ffd3a1;
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(186, 230, 253, 0.55);
+      color: #e0f2fe;
     }
 
     /* Панель голосования за кандидатов */
     .voting-stage {
       border-radius: 22px;
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(24, 10, 5, 0.92), rgba(10, 4, 2, 0.96));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 180, 110, 0.16);
+      background: linear-gradient(180deg, rgba(11, 22, 40, 0.92), rgba(5, 10, 20, 0.96));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(186, 230, 253, 0.16);
       padding: clamp(20px, 4vw, 36px);
     }
 
@@ -408,7 +396,7 @@
       gap: 10px 20px;
       padding-bottom: 18px;
       margin-bottom: 22px;
-      border-bottom: 1px solid rgba(255, 122, 26, 0.18);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.18);
     }
     #category-title {
       margin: 0;
@@ -416,7 +404,7 @@
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #ffbe78;
+      color: #bae6fd;
     }
     #status {
       margin: 0;
@@ -431,18 +419,17 @@
       gap: 12px;
     }
 
+    /* Карточка кандидата с поддержкой аватара */
     .candidate {
       position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 5px;
-      min-height: 82px;
-      padding: 14px 16px;
+      align-items: center;
+      gap: 14px;
+      min-height: 84px;
+      padding: 12px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 122, 26, 0.22);
-      background: linear-gradient(145deg, rgba(38, 16, 8, 0.85), rgba(16, 7, 3, 0.92));
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: linear-gradient(145deg, rgba(16, 33, 60, 0.85), rgba(7, 15, 28, 0.92));
       text-align: left;
       overflow-wrap: break-word;
       word-break: normal;
@@ -450,33 +437,62 @@
     }
     .candidate:hover:not(:disabled) {
       transform: translateY(-2px);
-      border-color: var(--amber-bright);
-      background: linear-gradient(145deg, rgba(66, 26, 10, 0.92), rgba(26, 10, 4, 0.96));
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 110, 0, 0.28);
+      border-color: var(--ice-bright);
+      background: linear-gradient(145deg, rgba(24, 52, 92, 0.92), rgba(11, 24, 44, 0.96));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.28);
     }
     .candidate.chosen {
-      border-color: #ffb866;
-      background: linear-gradient(145deg, rgba(145, 48, 6, 0.55), rgba(44, 14, 4, 0.95));
-      box-shadow: 0 0 26px rgba(255, 115, 0, 0.35), inset 0 0 14px rgba(255, 150, 50, 0.2);
+      border-color: #bae6fd;
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.55), rgba(10, 26, 48, 0.95));
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(186, 230, 253, 0.2);
     }
-    .candidate strong {
-      font-size: 0.98rem;
+
+    .cand-avatar {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      background: linear-gradient(135deg, #1e3a5f, #091322);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ice-bright);
+      overflow: hidden;
+    }
+    .cand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cand-info strong {
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
     }
-    .candidate span {
-      font-size: 0.75rem;
+    .cand-info span {
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .candidate.chosen span {
-      color: #ffca85;
+    .candidate.chosen .cand-info span {
+      color: #bae6fd;
     }
 
-    /* Блок "О премии / FAQ" в стилистике сайта */
+    /* Блок "О премии" */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -486,8 +502,8 @@
     .info-box {
       padding: 20px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 122, 26, 0.18);
-      background: rgba(16, 7, 3, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: rgba(8, 17, 32, 0.84);
     }
     .info-box h4 {
       margin: 0 0 8px;
@@ -495,7 +511,7 @@
       font-size: 0.98rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #ffad5c;
+      color: #7dd3fc;
     }
     .info-box p {
       margin: 0;
@@ -509,7 +525,7 @@
       z-index: 3;
       margin-top: 40px;
       padding: 28px 20px 38px;
-      border-top: 1px solid rgba(255, 122, 26, 0.16);
+      border-top: 1px solid rgba(125, 211, 252, 0.16);
       text-align: center;
       color: var(--muted);
       font-size: 0.8rem;
@@ -524,24 +540,35 @@
       width: min(440px, calc(100% - 32px));
       border-radius: 20px;
       border: 1px solid var(--line-strong);
-      background: linear-gradient(180deg, #240e06 0%, #0d0502 100%);
+      background: linear-gradient(180deg, #0f213d 0%, #050b16 100%);
       color: var(--text);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92), 0 0 40px rgba(255, 102, 0, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92), 0 0 40px rgba(56, 189, 248, 0.35);
     }
     dialog#confirm-modal::backdrop {
-      background: rgba(3, 1, 0, 0.82);
+      background: rgba(2, 5, 12, 0.82);
       backdrop-filter: blur(6px);
     }
     .modal-body {
       padding: 26px 24px 22px;
       text-align: center;
     }
+    .modal-photo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      object-fit: cover;
+      background: #132847;
+      display: none;
+    }
+    .modal-photo.visible { display: block; }
     .modal-eyebrow {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--amber-bright);
+      color: var(--ice-bright);
       margin: 0 0 6px;
     }
     .modal-title {
@@ -575,25 +602,25 @@
     .btn-primary {
       padding: 12px 16px;
       border-radius: 12px;
-      background: linear-gradient(180deg, #ff851b, #c93200);
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
       font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fff;
-      box-shadow: 0 0 20px rgba(255, 102, 0, 0.45);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
     }
     .btn-primary:hover { filter: brightness(1.12); }
 
     @media (max-width: 860px) {
       #categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .topbar-inner { grid-template-columns: auto 1fr; }
     }
     @media (max-width: 560px) {
-      #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .candidate strong { font-size: 0.88rem; }
+      #candidates { grid-template-columns: 1fr; }
       .nom-icon { width: 88px; height: 82px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -603,36 +630,35 @@
   </style>
 </head>
 <body id="top">
-  <!-- Общие градиенты для кристаллических иконок -->
+  <!-- Общие ледяные градиенты для кристаллических иконок -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="cryst-light" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe0a3"/>
-        <stop offset="38%" stop-color="#ff7b00"/>
-        <stop offset="78%" stop-color="#b82400"/>
-        <stop offset="100%" stop-color="#4a0900"/>
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="38%" stop-color="#38bdf8"/>
+        <stop offset="78%" stop-color="#0284c7"/>
+        <stop offset="100%" stop-color="#082f49"/>
       </linearGradient>
       <linearGradient id="cryst-facet" x1="100%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffb85c"/>
-        <stop offset="50%" stop-color="#d93800"/>
-        <stop offset="100%" stop-color="#380600"/>
+        <stop offset="0%" stop-color="#bae6fd"/>
+        <stop offset="50%" stop-color="#0369a1"/>
+        <stop offset="100%" stop-color="#04192e"/>
       </linearGradient>
       <linearGradient id="cryst-core" x1="50%" y1="0%" x2="50%" y2="100%">
-        <stop offset="0%" stop-color="#fff0c2"/>
-        <stop offset="45%" stop-color="#ff6a00"/>
-        <stop offset="100%" stop-color="#7a1200"/>
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="45%" stop-color="#7dd3fc"/>
+        <stop offset="100%" stop-color="#075985"/>
       </linearGradient>
     </defs>
   </svg>
 
-  <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas id="snow" aria-hidden="true"></canvas>
 
   <header class="topbar">
     <div class="topbar-inner">
       <nav class="nav-links" aria-label="Навигация">
         <a href="#about">О премии</a>
         <a href="#nominations">Номинации</a>
-        <a href="#faq">Вопрос-ответ</a>
       </nav>
 
       <a class="brand-pill" href="#top">
@@ -647,34 +673,29 @@
   </header>
 
   <section class="hero" aria-labelledby="title">
-    <!-- Силуэты скал по бокам каньона -->
+    <!-- Силуэты ледяных скал по бокам -->
     <svg class="canyon-silhouette" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,800 L0,260 L120,310 L210,430 L340,470 L460,640 L620,760 L620,800 Z" fill="#090301"/>
-      <path d="M0,800 L0,390 L95,430 L185,540 L290,590 L410,800 Z" fill="#040100"/>
-      <path d="M1440,800 L1440,210 L1300,265 L1210,390 L1080,455 L960,620 L830,770 L830,800 Z" fill="#090301"/>
-      <path d="M1440,800 L1440,360 L1320,410 L1220,520 L1100,610 L990,800 Z" fill="#040100"/>
-      <path d="M0,740 Q720,690 1440,740 L1440,800 L0,800 Z" fill="#060302"/>
+      <path d="M0,800 L0,260 L120,310 L210,430 L340,470 L460,640 L620,760 L620,800 Z" fill="#060e1c"/>
+      <path d="M0,800 L0,390 L95,430 L185,540 L290,590 L410,800 Z" fill="#03070f"/>
+      <path d="M1440,800 L1440,210 L1300,265 L1210,390 L1080,455 L960,620 L830,770 L830,800 Z" fill="#060e1c"/>
+      <path d="M1440,800 L1440,360 L1320,410 L1220,520 L1100,610 L990,800 Z" fill="#03070f"/>
+      <path d="M0,740 Q720,690 1440,740 L1440,800 L0,800 Z" fill="#040810"/>
     </svg>
 
     <div class="hero-content">
-      <!-- Центральный янтарный кристалл -->
+      <!-- Центральный ледяной кристалл -->
       <svg class="crystal-emblem" viewBox="0 0 360 260" aria-hidden="true">
-        <!-- Левый малый кристалл -->
-        <polygon points="75,210 52,130 88,92 118,145 104,210" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
+        <polygon points="75,210 52,130 88,92 118,145 104,210" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
         <polygon points="88,92 118,145 88,162" fill="url(#cryst-light)" opacity="0.85"/>
-        <!-- Правый малый кристалл -->
-        <polygon points="285,210 308,125 270,86 240,145 256,210" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
+        <polygon points="285,210 308,125 270,86 240,145 256,210" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
         <polygon points="270,86 240,145 272,160" fill="url(#cryst-light)" opacity="0.85"/>
-        <!-- Левый средний кристалл -->
-        <polygon points="105,220 92,82 135,44 162,120 145,220" fill="url(#cryst-light)" stroke="#ffc478" stroke-width="1.5"/>
-        <polygon points="135,44 162,120 132,140" fill="#fff0c7" opacity="0.55"/>
-        <!-- Правый средний кристалл -->
-        <polygon points="255,220 268,78 225,42 198,120 215,220" fill="url(#cryst-light)" stroke="#ffc478" stroke-width="1.5"/>
-        <polygon points="225,42 198,120 228,140" fill="#fff0c7" opacity="0.55"/>
-        <!-- Центральный высокий пик -->
-        <polygon points="140,225 148,54 180,12 212,54 220,225" fill="url(#cryst-core)" stroke="#ffe3a8" stroke-width="1.8"/>
-        <polygon points="180,12 212,54 180,118 148,54" fill="#fff6d6" opacity="0.65"/>
-        <polygon points="180,118 212,54 220,225 180,225" fill="#991f00" opacity="0.45"/>
+        <polygon points="105,220 92,82 135,44 162,120 145,220" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.5"/>
+        <polygon points="135,44 162,120 132,140" fill="#ffffff" opacity="0.55"/>
+        <polygon points="255,220 268,78 225,42 198,120 215,220" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.5"/>
+        <polygon points="225,42 198,120 228,140" fill="#ffffff" opacity="0.55"/>
+        <polygon points="140,225 148,54 180,12 212,54 220,225" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.8"/>
+        <polygon points="180,12 212,54 180,118 148,54" fill="#ffffff" opacity="0.65"/>
+        <polygon points="180,118 212,54 220,225 180,225" fill="#075985" opacity="0.45"/>
       </svg>
 
       <div class="hero-badge">
@@ -684,7 +705,6 @@
 
       <h1 id="title" class="slay-title">DZR SLAY</h1>
       <p class="hero-subtitle">Главная премия сообщества</p>
-      <p class="hero-date">16 . 12 . 26</p>
 
       <a class="crystal-cta" href="#nominations">Перейти к голосованию</a>
     </div>
@@ -710,7 +730,7 @@
 
     <section id="about" class="section" aria-labelledby="about-title">
       <h2 id="about-title" class="section-heading">О премии</h2>
-      <div id="faq" class="info-grid">
+      <div class="info-grid">
         <article class="info-box">
           <h4>01 · Как голосовать</h4>
           <p>Авторизуйся через свой аккаунт Discord по кнопке в правом верхнем углу. Это защищает голосование от накруток.</p>
@@ -732,6 +752,7 @@
   <!-- Модальное окно подтверждения выбора -->
   <dialog id="confirm-modal" aria-labelledby="modal-title">
     <div class="modal-body">
+      <img id="modal-photo" class="modal-photo" src="" alt="">
       <p class="modal-eyebrow" id="modal-category">Номинация</p>
       <h4 class="modal-title" id="modal-title">Подтвердить голос?</h4>
       <p class="modal-text" id="modal-text"></p>
@@ -747,48 +768,44 @@
     const SUPABASE_KEY = "sb_publishable_K74fTaDU9LpIzNRV4xmfxA_p_7rCvan";
     const SITE_URL = "https://kamizchuk.github.io/DZR-Slay/";
 
-    /* Иконки кристаллов для каждой номинации в стиле Winline SLAY */
+    /* Ледяные иконки кристаллов для каждой номинации */
     const icons = {
       zhirny: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
-          <!-- Корона SLAY KING из янтарных кристаллов -->
-          <polygon points="18,76 12,34 36,52 60,20 84,52 108,34 102,76" fill="url(#cryst-light)" stroke="#ffd28a" stroke-width="1.5"/>
+          <polygon points="18,76 12,34 36,52 60,20 84,52 108,34 102,76" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.5"/>
           <polygon points="60,20 46,54 60,76 74,54" fill="url(#cryst-core)"/>
           <polygon points="12,34 36,52 28,76 18,76" fill="url(#cryst-facet)"/>
           <polygon points="108,34 84,52 92,76 102,76" fill="url(#cryst-facet)"/>
-          <polygon points="22,82 98,82 90,94 30,94" fill="url(#cryst-light)" stroke="#ffbe6b" stroke-width="1.2"/>
+          <polygon points="22,82 98,82 90,94 30,94" fill="url(#cryst-light)" stroke="#bae6fd" stroke-width="1.2"/>
         </svg>`,
       woman: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
-          <!-- Тиара SLAY QUEEN из острых кристаллов -->
-          <polygon points="14,74 8,44 30,56 42,28 60,16 78,28 90,56 112,44 106,74 60,88" fill="url(#cryst-light)" stroke="#ffd699" stroke-width="1.4"/>
-          <polygon points="60,16 48,46 60,72 72,46" fill="#fff0c4" opacity="0.75"/>
-          <polygon points="60,72 44,82 60,94 76,82" fill="url(#cryst-core)" stroke="#ffe0a3" stroke-width="1.2"/>
+          <polygon points="14,74 8,44 30,56 42,28 60,16 78,28 90,56 112,44 106,74 60,88" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.4"/>
+          <polygon points="60,16 48,46 60,72 72,46" fill="#ffffff" opacity="0.75"/>
+          <polygon points="60,72 44,82 60,94 76,82" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.2"/>
         </svg>`,
       cs: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
-          <!-- Кристаллическая граната + осколки (Лучший CS) -->
-          <polygon points="18,92 26,64 42,78 36,96" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
-          <polygon points="102,92 94,64 78,78 84,96" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
+          <polygon points="18,92 26,64 42,78 36,96" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
+          <polygon points="102,92 94,64 78,78 84,96" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
           <g transform="rotate(-18 60 56)">
-            <rect x="42" y="34" width="36" height="52" rx="10" fill="url(#cryst-light)" stroke="#ffd28a" stroke-width="1.6"/>
-            <rect x="50" y="22" width="20" height="12" rx="3" fill="url(#cryst-core)" stroke="#ffe0a3" stroke-width="1.2"/>
-            <circle cx="42" cy="24" r="9" fill="none" stroke="#ffbe6b" stroke-width="2.4"/>
-            <circle cx="53" cy="50" r="3.5" fill="#4a0900"/>
-            <circle cx="67" cy="50" r="3.5" fill="#4a0900"/>
-            <circle cx="53" cy="66" r="3.5" fill="#4a0900"/>
-            <circle cx="67" cy="66" r="3.5" fill="#4a0900"/>
+            <rect x="42" y="34" width="36" height="52" rx="10" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.6"/>
+            <rect x="50" y="22" width="20" height="12" rx="3" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="42" cy="24" r="9" fill="none" stroke="#bae6fd" stroke-width="2.4"/>
+            <circle cx="53" cy="50" r="3.5" fill="#082f49"/>
+            <circle cx="67" cy="50" r="3.5" fill="#082f49"/>
+            <circle cx="53" cy="66" r="3.5" fill="#082f49"/>
+            <circle cx="67" cy="66" r="3.5" fill="#082f49"/>
           </g>
         </svg>`,
       dota: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
-          <!-- Кристаллический клинок в осколках (Лучший Dota) -->
-          <polygon points="20,94 28,62 46,80 38,96" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
-          <polygon points="100,94 92,62 74,80 82,96" fill="url(#cryst-facet)" stroke="#ffae52" stroke-width="1.2"/>
+          <polygon points="20,94 28,62 46,80 38,96" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
+          <polygon points="100,94 92,62 74,80 82,96" fill="url(#cryst-facet)" stroke="#bae6fd" stroke-width="1.2"/>
           <g transform="rotate(24 60 54)">
-            <polygon points="60,10 70,32 66,68 54,68 50,32" fill="url(#cryst-core)" stroke="#ffe3a8" stroke-width="1.5"/>
-            <polygon points="60,10 66,68 60,68" fill="#fff3cf" opacity="0.55"/>
-            <polygon points="42,68 78,68 74,76 46,76" fill="url(#cryst-light)" stroke="#ffd28a" stroke-width="1.2"/>
+            <polygon points="60,10 70,32 66,68 54,68 50,32" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.5"/>
+            <polygon points="60,10 66,68 60,68" fill="#ffffff" opacity="0.55"/>
+            <polygon points="42,68 78,68 74,76 46,76" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.2"/>
             <rect x="56" y="76" width="8" height="16" rx="2" fill="url(#cryst-facet)"/>
             <circle cx="60" cy="95" r="5" fill="url(#cryst-light)"/>
           </g>
@@ -802,10 +819,22 @@
       { id: "dota", title: "Лучший дотер" }
     ];
 
+    /* Список номинантов с поддержкой фото (photo: "avatars/имя.jpg" или ссылка) */
     const nominees = [
-      "Derz0nk", "Bezsoff", "Lev", "Туалетный воитель",
-      "тыща ебаная (kamizchuk)", "xx_mops_xx", "ceed", "happy",
-      "chigiri", "xzontik", "клюква", "zloyshyrik1", "Fluffy KWACH", "KINA"
+      { name: "Derz0nk", photo: "" },
+      { name: "Bezsoff", photo: "" },
+      { name: "Lev", photo: "" },
+      { name: "Туалетный воитель", photo: "" },
+      { name: "тыща ебаная (kamizchuk)", photo: "" },
+      { name: "xx_mops_xx", photo: "" },
+      { name: "ceed", photo: "" },
+      { name: "happy", photo: "" },
+      { name: "chigiri", photo: "" },
+      { name: "xzontik", photo: "" },
+      { name: "клюква", photo: "" },
+      { name: "zloyshyrik1", photo: "" },
+      { name: "Fluffy KWACH", photo: "" },
+      { name: "KINA", photo: "" }
     ];
 
     const $ = id => document.getElementById(id);
@@ -846,16 +875,28 @@
       tabs.append(card);
     });
 
-    /* Кастомное модальное окно подтверждения голоса */
-    function askConfirmation(category, name) {
+    /* Модальное окно подтверждения голоса */
+    function askConfirmation(category, nominee) {
       return new Promise((resolve) => {
         if (!modal || typeof modal.showModal !== "function") {
-          resolve(confirm(`Отдать голос за ${name}?\nНоминация: ${category.title}\nИзменить голос нельзя.`));
+          resolve(confirm(`Отдать голос за ${nominee.name}?
+Номинация: ${category.title}
+Изменить голос нельзя.`));
           return;
         }
         $("modal-category").textContent = category.title;
-        $("modal-title").textContent = name;
+        $("modal-title").textContent = nominee.name;
         $("modal-text").textContent = "Ты уверен? В каждой номинации доступен только один голос, изменить выбор после подтверждения будет нельзя.";
+
+        const modalPhoto = $("modal-photo");
+        if (nominee.photo) {
+          modalPhoto.src = nominee.photo;
+          modalPhoto.alt = nominee.name;
+          modalPhoto.classList.add("visible");
+        } else {
+          modalPhoto.removeAttribute("src");
+          modalPhoto.classList.remove("visible");
+        }
 
         const onConfirm = () => cleanup(true);
         const onCancel = () => cleanup(false);
@@ -897,23 +938,42 @@
       const picked = votes.get(category.id);
       grid.replaceChildren();
 
-      for (const name of nominees) {
+      for (const nominee of nominees) {
+        const name = nominee.name;
         const chosen = picked === name;
         const card = el("button", "candidate" + (chosen ? " chosen" : ""));
         card.type = "button";
         card.disabled = busy || !user || !votesLoaded || picked !== undefined;
 
+        /* Аватар участника (фото или инициалы, если фото ещё не добавлено) */
+        const avatar = el("div", "cand-avatar");
+        if (nominee.photo) {
+          const img = document.createElement("img");
+          img.src = nominee.photo;
+          img.alt = name;
+          img.loading = "lazy";
+          img.onerror = () => {
+            img.remove();
+            avatar.textContent = name.slice(0, 2).toUpperCase();
+          };
+          avatar.append(img);
+        } else {
+          avatar.textContent = name.slice(0, 2).toUpperCase();
+        }
+
+        const info = el("div", "cand-info");
         const label = el("strong", "", name);
         const caption = el("span", "",
-          chosen ? "★ Твой голос"
+          chosen ? "❄ Твой голос"
           : picked !== undefined ? "Голос уже отдан"
           : busy ? "Загрузка…"
           : !user ? "Нужен вход через Discord"
           : !votesLoaded ? "Голоса не загружены"
           : "Отдать голос"
         );
-        card.append(label, caption);
-        card.addEventListener("click", () => castVote(category, name));
+        info.append(label, caption);
+        card.append(avatar, info);
+        card.addEventListener("click", () => castVote(category, nominee));
         grid.append(card);
       }
     }
@@ -936,11 +996,12 @@
       votesLoaded = true;
     }
 
-    async function castVote(category, name) {
+    async function castVote(category, nominee) {
       if (busy || !user || !votesLoaded || votes.has(category.id)) return;
-      const ok = await askConfirmation(category, name);
+      const ok = await askConfirmation(category, nominee);
       if (!ok) return;
 
+      const name = nominee.name;
       busy = true;
       render();
       status.textContent = "Сохраняем голос…";
@@ -1103,20 +1164,20 @@
       }
     }
 
-    /* Раскалённые искры в воздухе */
-    function initEmbers() {
-      const canvas = $("embers");
+    /* Зимний снегопад и ледяные блестки */
+    function initSnow() {
+      const canvas = $("snow");
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
       let width, height, frame = 0, previous = null;
-      const particles = Array.from({ length: innerWidth < 600 ? 30 : 60 }, () => ({
+      const flakes = Array.from({ length: innerWidth < 600 ? 40 : 80 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        size: 1 + Math.random() * 2.2,
-        speed: 0.00003 + Math.random() * 0.00007,
-        alpha: 0.25 + Math.random() * 0.65,
-        hue: 18 + Math.random() * 24
+        r: 0.8 + Math.random() * 2.1,
+        speed: 0.000025 + Math.random() * 0.000055,
+        drift: 0.5 + Math.random() * 1.5,
+        alpha: 0.25 + Math.random() * 0.65
       }));
 
       function resize() {
@@ -1133,15 +1194,17 @@
         previous = time;
         ctx.clearRect(0, 0, width, height);
 
-        for (const p of particles) {
-          p.y -= p.speed * dt;
-          if (p.y < -0.02) {
-            p.y = 1.02;
-            p.x = Math.random();
+        for (const f of flakes) {
+          f.y += f.speed * dt;
+          if (f.y > 1.02) {
+            f.y = -0.02;
+            f.x = Math.random();
           }
-          const sway = Math.sin(time / 1800 + p.x * 14) * 12;
-          ctx.fillStyle = `hsla(${p.hue}, 100%, 62%, ${p.alpha})`;
-          ctx.fillRect(p.x * width + sway, p.y * height, p.size, p.size);
+          const sway = Math.sin(time / 2200 + f.x * 12) * 14 * f.drift;
+          ctx.fillStyle = `rgba(210, 240, 255, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x * width + sway, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
         frame = requestAnimationFrame(draw);
       }
@@ -1161,7 +1224,7 @@
     }
 
     start();
-    initEmbers();
+    initSnow();
   </script>
 </body>
 </html>
