@@ -1159,7 +1159,7 @@
 
       <div class="voting-stage">
         <div class="stage-header">
-          <h3 id="category-title">ЛУЧШИЙ ИГРОК CS 2</h3>
+          <h3 id="category-title">КОРОЛЬ ГОДА</h3>
           <p id="status" role="status">Проверяем вход…</p>
         </div>
 
@@ -1520,9 +1520,8 @@
     const modal = $("confirm-modal");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Открываем по умолчанию CS 2, где уже заполнены участники */
-    let activeIndex = categories.findIndex(c => c.id === "cs2");
-    if (activeIndex < 0) activeIndex = 0;
+    /* Открываем по умолчанию первую номинацию */
+    let activeIndex = 0;
 
     const CANDS_PER_PAGE = 3;
     let candPage = 0;
