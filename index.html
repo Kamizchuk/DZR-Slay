@@ -1143,7 +1143,7 @@
           </button>
 
           <div class="carousel-counter" id="carousel-counter" aria-live="polite">
-            <strong>01</strong> / 09
+            <strong>01</strong> / 08
           </div>
 
           <button type="button" class="arrow-crystal" id="next-nom" aria-label="Следующая номинация">
@@ -1190,7 +1190,7 @@
         </div>
 
         <div class="ballot-bar">
-          <div class="ballot-progress" id="ballot-progress">Выбрано номинаций: <strong>0 из 9</strong></div>
+          <div class="ballot-progress" id="ballot-progress">Выбрано номинаций: <strong>0 из 8</strong></div>
           <button type="button" class="btn-ballot" id="open-ballot" disabled>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3"></rect>
@@ -1214,7 +1214,7 @@
         </article>
         <article class="info-box">
           <h4>02 · Правила выбора</h4>
-          <p>Доступны 9 номинаций. В каждой категории можно отдать только один голос — изменить выбор после подтверждения нельзя.</p>
+          <p>Доступны 8 номинаций. В каждой категории можно отдать только один голос — изменить выбор после подтверждения нельзя.</p>
         </article>
         <article class="info-box">
           <h4>03 · Итоги DZR SLAY</h4>
@@ -1279,13 +1279,6 @@
           <polygon points="60,16 48,46 60,72 72,46" fill="#ffffff" opacity="0.75"/>
           <polygon points="60,72 44,82 60,94 76,82" fill="url(#cryst-core)" stroke="#ffffff" stroke-width="1.2"/>
         </svg>`,
-      couple: `
-        <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
-          <polygon points="60,92 22,54 22,34 38,22 60,40 82,22 98,34 98,54" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.5"/>
-          <polygon points="60,40 38,22 22,34 60,92" fill="url(#cryst-facet)" opacity="0.75"/>
-          <polygon points="60,40 82,22 98,34 60,92" fill="url(#cryst-core)" opacity="0.8"/>
-          <polygon points="60,46 46,36 60,76 74,36" fill="#ffffff" opacity="0.5"/>
-        </svg>`,
       duo: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
           <polygon points="38,90 22,52 40,20 56,52 48,90" fill="url(#cryst-light)" stroke="#e0f2fe" stroke-width="1.5"/>
@@ -1348,7 +1341,6 @@
     const categories = [
       { id: "king", title: "КОРОЛЬ ГОДА" },
       { id: "queen", title: "КОРОЛЕВА ГОДА" },
-      { id: "couple", title: "ПАРА ГОДА" },
       { id: "duo", title: "ЛУЧШЕЕ ДУО" },
       { id: "cs2", title: "ЛУЧШИЙ ИГРОК CS 2" },
       { id: "dota2", title: "ЛУЧШИЙ ИГРОК DOTA 2" },
@@ -1406,10 +1398,8 @@
         { name: "ksenia (Happy)", photo: "avatars/ksenia.png" },
         { name: "хитоми клевая :3", photo: "avatars_2/хитоми клёвая.png" }
       ],
-      couple: [
-        { name: "Kamizu & shapchik222", photos: ["avatars/kamizu.png", "avatars/shapchik.png"] }
-      ],
       duo: [
+        { name: "Kamizu & shapchik222", photos: ["avatars/kamizu.png", "avatars/shapchik.png"] },
         { name: "Derzonk & Bezsoff jr1337", photos: ["avatars/derzonk.png", "avatars/bezsoff.png"] },
         { name: "XzonTik & вероничка влажная", photos: ["avatars/xzontix.png", "avatars/вероничка влажная.png"] },
         { name: "Tarelixx & Ceed", photos: ["avatars/tarelix.png", "avatars/ceed.png"] },
@@ -1686,10 +1676,10 @@
       ctx.font = "700 22px Montserrat, sans-serif";
       ctx.fillText(`МОЙ ВЫБОР · ${voterName.toUpperCase()}`, W / 2, 206);
 
-      // Список 9 номинаций
-      const startY = 242;
-      const rowH = 108;
-      const rowGap = 10;
+      // Список номинаций
+      const startY = 246;
+      const rowH = 118;
+      const rowGap = 14;
       const cardX = 56;
       const cardW = W - 112;
 
@@ -2064,7 +2054,7 @@
             member.append(inner);
             pair.append(member);
           });
-          const badge = el("span", "duo-badge", active.id === "couple" ? "♥" : "❄");
+          const badge = el("span", "duo-badge", "❄");
           pair.append(badge);
           frame.append(pair);
         } else {
