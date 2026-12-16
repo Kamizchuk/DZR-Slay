@@ -598,16 +598,88 @@
       overflow: hidden;
     }
     
-    .cand-avatar.is-duo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: #075985;
+    .cand-avatar-frame.is-duo-frame {
+      width: 184px;
+      height: 102px;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .cand-avatar.is-duo img {
+    .candidate:hover:not(:disabled) .cand-avatar-frame.is-duo-frame {
+      box-shadow: none;
+    }
+    .duo-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .duo-member {
+      width: 92px;
+      height: 92px;
+      padding: 3px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #bae6fd 0%, #38bdf8 48%, #075985 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.32);
+      transition: transform .25s var(--ease), box-shadow .25s;
+      position: relative;
+    }
+    .duo-member:first-child {
+      z-index: 2;
+      transform: rotate(-3deg);
+    }
+    .duo-member:last-child {
+      margin-left: -14px;
+      z-index: 1;
+      transform: rotate(3deg);
+    }
+    .candidate:hover:not(:disabled) .duo-member:first-child {
+      transform: translateX(-3px) rotate(-1.5deg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 24px rgba(186, 230, 253, 0.55);
+    }
+    .candidate:hover:not(:disabled) .duo-member:last-child {
+      transform: translateX(3px) rotate(1.5deg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 24px rgba(186, 230, 253, 0.55);
+    }
+    .duo-member-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #173052, #07101f);
+      display: grid;
+      place-items: center;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--ice-bright);
+    }
+    .duo-member-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+    .duo-badge {
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
+      border: 1.5px solid #e0f2fe;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      color: #fff;
+      line-height: 1;
     }
     .modal-duo-photos {
       display: none;
@@ -827,6 +899,116 @@
     }
     .btn-primary:hover { filter: brightness(1.12); }
 
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      background: rgba(8, 18, 34, 0.85);
+      color: var(--ice-bright);
+      transition: border-color .2s, background .2s, box-shadow .2s, opacity .2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--ice-bright);
+      background: rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+    .icon-btn[aria-pressed="false"] {
+      opacity: 0.55;
+      color: var(--muted);
+    }
+
+    .ballot-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(125, 211, 252, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ballot-progress {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ballot-progress strong {
+      color: var(--ice-bright);
+    }
+    .btn-ballot {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(186, 230, 253, 0.65);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(3, 105, 161, 0.34));
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+      transition: transform .2s var(--ease), filter .2s, box-shadow .2s;
+    }
+    .btn-ballot:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.14);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
+    }
+    .btn-ballot:disabled {
+      opacity: 0.48;
+    }
+
+    dialog#ballot-modal {
+      margin: auto;
+      padding: 0;
+      width: min(640px, calc(100% - 28px));
+      border-radius: 22px;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(180deg, #0f213d 0%, #050b16 100%);
+      color: var(--text);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.94), 0 0 46px rgba(56, 189, 248, 0.38);
+    }
+    dialog#ballot-modal::backdrop {
+      background: rgba(2, 5, 12, 0.85);
+      backdrop-filter: blur(7px);
+    }
+    .ballot-modal-body {
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .ballot-preview-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: #040810;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+    #ballot-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .ballot-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .ballot-actions { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 860px) {
       #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-grid { grid-template-columns: 1fr; }
@@ -886,6 +1068,18 @@
       </a>
 
       <div class="topbar-right">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true" title="Звуковые эффекты" aria-label="Звуковые эффекты">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
         <button id="account" type="button" disabled>Войти</button>
       </div>
     </div>
@@ -989,6 +1183,19 @@
 
           <div class="cand-dots" id="cand-dots" role="tablist" aria-label="Страницы участников"></div>
         </div>
+
+        <div class="ballot-bar">
+          <div class="ballot-progress" id="ballot-progress">Выбрано номинаций: <strong>0 из 9</strong></div>
+          <button type="button" class="btn-ballot" id="open-ballot" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Карточка моего выбора</span>
+          </button>
+        </div>
+
         <noscript>Для голосования нужно включить JavaScript.</noscript>
       </div>
     </section>
@@ -1025,6 +1232,23 @@
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="modal-cancel">Отмена</button>
         <button type="button" class="btn-primary" id="modal-confirm">Отдать голос</button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- Модальное окно генератора карточки выбора -->
+  <dialog id="ballot-modal" aria-labelledby="ballot-modal-title">
+    <div class="modal-body ballot-modal-body">
+      <p class="modal-eyebrow">DZR SLAY · Бюллетень</p>
+      <h4 class="modal-title" id="ballot-modal-title">Карточка твоего выбора</h4>
+      <div class="ballot-preview-wrap">
+        <canvas id="ballot-canvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="ballot-actions">
+        <button type="button" class="btn-primary" id="ballot-download">Скачать PNG</button>
+        <button type="button" class="btn-secondary" id="ballot-copy">Скопировать</button>
+        <button type="button" class="btn-secondary" id="ballot-close">Закрыть</button>
       </div>
     </div>
   </dialog>
@@ -1159,7 +1383,6 @@
         { name: "Igrikon", photo: "avatars_2/igrikon.png" },
         { name: "Dumas01", photo: "avatars_2/dumas01.png" },
         { name: "k1KO666-", photo: "avatars/kiko.png" },
-        { name: "ksenia", photo: "avatars/ksenia.png" },
         { name: "Macaron", photo: "avatars/Macaron.png" },
         { name: "shapchik222", photo: "avatars/shapchik.png" },
         { name: "TemaRig", photo: "avatars_2/TemaRig.png" },
@@ -1168,9 +1391,6 @@
         { name: "деревяшка", photo: "avatars/деревяшка.png" },
         { name: "Люблю худых, ебу ᏦᙁᕡᏦᙖᗣ", photo: "avatars_2/Люблю худых.png" },
         { name: "саня важный", photo: "avatars/саня важный.png" },
-        { name: "bedolaga", photo: "avatars_2/bedolaga.png" },
-        { name: "kselentii", photo: "avatars_2/kselentii.png" },
-        { name: "хитоми клевая :3", photo: "avatars_2/хитоми клёвая.png" },
         { name: "Kub1k", photo: "avatars/kub1k.png" },
         { name: "smokerek", photo: "avatars/smokerek.png" },
         { name: "Нойзи|Noyzy", photo: "avatars/Нойзи.png" }
@@ -1181,7 +1401,9 @@
         { name: "ksenia (Happy)", photo: "avatars/ksenia.png" },
         { name: "хитоми клевая :3", photo: "avatars_2/хитоми клёвая.png" }
       ],
-      couple: [],
+      couple: [
+        { name: "Kamizu & shapchik222", photos: ["avatars/kamizu.png", "avatars/shapchik.png"] }
+      ],
       duo: [
         { name: "Derzonk & Bezsoff jr1337", photos: ["avatars/derzonk.png", "avatars/bezsoff.png"] },
         { name: "XzonTik & вероничка влажная", photos: ["avatars/xzontix.png", "avatars/вероничка влажная.png"] },
@@ -1191,21 +1413,21 @@
         { name: "тоже лёва & саня важный", photos: ["avatars/тоже лева.png", "avatars/саня важный.png"] }
       ],
       cs2: [
-        { name: "Bezsoff jr", photo: "avatars/bezsoff.png" },
+        { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
         { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "Derzonk", photo: "avatars/derzonk.png" },
         { name: "Tarelixx", photo: "avatars/tarelix.png" },
-        { name: "Xzontik", photo: "avatars/xzontix.png" },
+        { name: "XzonTik", photo: "avatars/xzontix.png" },
         { name: "Мопс", photo: "avatars/mops.png" },
-        { name: "Lev", photo: "avatars/lev.png" },
-        { name: "Gluckuser", photo: "avatars/klukva.png" },
-        { name: "Chigiri", photo: "avatars/Chigiri.png" },
-        { name: "Kiko", photo: "avatars/kiko.png" },
+        { name: "лёва", photo: "avatars/lev.png" },
+        { name: "клюква", photo: "avatars/klukva.png" },
+        { name: "chigiri", photo: "avatars/Chigiri.png" },
+        { name: "k1KO666-", photo: "avatars/kiko.png" },
         { name: "Ceed", photo: "avatars/ceed.png" },
-        { name: "Мириз", photo: "avatars/miriz.png" },
-        { name: "Happy (Ksenia)", photo: "avatars/ksenia.png" },
+        { name: "zloyshyrik1 (Мириз)", photo: "avatars/miriz.png" },
+        { name: "ksenia (Happy)", photo: "avatars/ksenia.png" },
         { name: "Macaron", photo: "avatars/Macaron.png" },
-        { name: "Shapchik", photo: "avatars/shapchik.png" }
+        { name: "shapchik222", photo: "avatars/shapchik.png" }
       ],
       dota2: [],
       rust: [
@@ -1243,7 +1465,7 @@
         { name: "Ceed", photo: "avatars/ceed.png" },
         { name: "chigiri", photo: "avatars/Chigiri.png" },
         { name: "Lak3r", photo: "avatars/lak3r.png" },
-        { name: "ksenia", photo: "avatars/ksenia.png" },
+        { name: "ksenia (Happy)", photo: "avatars/ksenia.png" },
         { name: "Мопс", photo: "avatars/mops.png" }
       ],
       minecraft: [
@@ -1289,10 +1511,284 @@
       return node;
     }
 
+
+    /* Лёгкие ледяные звуковые эффекты (Web Audio API, без внешних файлов) */
+    const soundToggleBtn = $("sound-toggle");
+    let soundEnabled = localStorage.getItem("dzr_sound") !== "0";
+    let audioCtx = null;
+
+    function updateSoundIcon() {
+      if (!soundToggleBtn) return;
+      soundToggleBtn.setAttribute("aria-pressed", String(soundEnabled));
+      $("sound-icon-on").style.display = soundEnabled ? "" : "none";
+      $("sound-icon-off").style.display = soundEnabled ? "none" : "";
+    }
+    updateSoundIcon();
+
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("dzr_sound", soundEnabled ? "1" : "0");
+        updateSoundIcon();
+        if (soundEnabled) playIceSound("tick");
+      });
+    }
+
+    function playIceSound(type = "tick") {
+      if (!soundEnabled || reduced.matches) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playTone = (freq, start, dur, gainPeak, endFreq = freq) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          if (endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+          }
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(gainPeak, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+
+        if (type === "tick") {
+          playTone(1320, now, 0.09, 0.045, 1760);
+        } else if (type === "open") {
+          playTone(880, now, 0.14, 0.045, 1320);
+          playTone(1320, now + 0.045, 0.18, 0.035, 1568);
+        } else if (type === "vote") {
+          playTone(1046.5, now, 0.28, 0.06);
+          playTone(1318.5, now + 0.06, 0.32, 0.055);
+          playTone(1568.0, now + 0.12, 0.42, 0.05);
+          playTone(2093.0, now + 0.18, 0.55, 0.04);
+        }
+      } catch {}
+    }
+
+    /* Генератор карточки выбора пользователя (PNG) */
+    const ballotModal = $("ballot-modal");
+    const ballotCanvas = $("ballot-canvas");
+
+    function loadImageSafe(src) {
+      return new Promise(resolve => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = encodeURI(src);
+      });
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function fitText(ctx, text, maxWidth) {
+      if (ctx.measureText(text).width <= maxWidth) return text;
+      let t = text;
+      while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) {
+        t = t.slice(0, -1);
+      }
+      return t + "…";
+    }
+
+    async function renderBallotCard() {
+      const ctx = ballotCanvas.getContext("2d");
+      const W = ballotCanvas.width;
+      const H = ballotCanvas.height;
+
+      // Фон
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#08192e");
+      bg.addColorStop(0.45, "#050d1a");
+      bg.addColorStop(1, "#030710");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(W / 2, 170, 20, W / 2, 170, 480);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 650);
+
+      // Внешняя рамка
+      drawRoundRect(ctx, 28, 28, W - 56, H - 56, 32);
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.38)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Бейдж DZR-WORLD
+      ctx.fillStyle = "rgba(6, 14, 26, 0.9)";
+      drawRoundRect(ctx, W / 2 - 125, 58, 250, 40, 20);
+      ctx.fill();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "italic 900 19px Montserrat, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("DZR-WORLD", W / 2, 85);
+
+      // Заголовок DZR SLAY
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "italic 900 78px Montserrat, sans-serif";
+      ctx.fillText("DZR SLAY", W / 2, 165);
+
+      const voterName = user?.user_metadata?.full_name
+        || user?.user_metadata?.name
+        || user?.user_metadata?.user_name
+        || "Участник сообщества";
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "700 22px Montserrat, sans-serif";
+      ctx.fillText(`МОЙ ВЫБОР · ${voterName.toUpperCase()}`, W / 2, 206);
+
+      // Список 9 номинаций
+      const startY = 242;
+      const rowH = 108;
+      const rowGap = 10;
+      const cardX = 56;
+      const cardW = W - 112;
+
+      for (let i = 0; i < categories.length; i++) {
+        const cat = categories[i];
+        const y = startY + i * (rowH + rowGap);
+        const chosenName = votes.get(cat.id);
+        const nominee = (nomineesByCategory[cat.id] || []).find(n => n.name === chosenName);
+
+        drawRoundRect(ctx, cardX, y, cardW, rowH, 20);
+        ctx.fillStyle = chosenName ? "rgba(14, 34, 62, 0.86)" : "rgba(9, 19, 35, 0.55)";
+        ctx.fill();
+        ctx.strokeStyle = chosenName ? "rgba(125, 211, 252, 0.42)" : "rgba(125, 211, 252, 0.14)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Аватарка(и) слева
+        const avSize = 74;
+        const avY = y + (rowH - avSize) / 2;
+        let textLeftX = cardX + 112;
+
+        if (nominee && Array.isArray(nominee.photos) && nominee.photos.length) {
+          const imgs = await Promise.all(nominee.photos.map(loadImageSafe));
+          imgs.forEach((img, idx) => {
+            const ax = cardX + 18 + idx * 54;
+            ctx.save();
+            drawRoundRect(ctx, ax, avY + 4, 66, 66, 15);
+            ctx.clip();
+            if (img) {
+              ctx.drawImage(img, ax, avY + 4, 66, 66);
+            } else {
+              ctx.fillStyle = "#132847";
+              ctx.fillRect(ax, avY + 4, 66, 66);
+            }
+            ctx.restore();
+            drawRoundRect(ctx, ax, avY + 4, 66, 66, 15);
+            ctx.strokeStyle = "#7dd3fc";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+          textLeftX = cardX + 154;
+        } else {
+          const img = nominee?.photo ? await loadImageSafe(nominee.photo) : null;
+          const ax = cardX + 18;
+          ctx.save();
+          drawRoundRect(ctx, ax, avY, avSize, avSize, 16);
+          ctx.clip();
+          if (img) {
+            ctx.drawImage(img, ax, avY, avSize, avSize);
+          } else {
+            ctx.fillStyle = "#10223d";
+            ctx.fillRect(ax, avY, avSize, avSize);
+            ctx.fillStyle = "#7dd3fc";
+            ctx.font = "700 24px Cinzel, serif";
+            ctx.textAlign = "center";
+            ctx.fillText(chosenName ? chosenName.slice(0, 2).toUpperCase() : "?", ax + avSize / 2, avY + 46);
+          }
+          ctx.restore();
+          drawRoundRect(ctx, ax, avY, avSize, avSize, 16);
+          ctx.strokeStyle = chosenName ? "#38bdf8" : "rgba(125, 211, 252, 0.25)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Текст номинации и выбранного кандидата
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "700 16px Montserrat, sans-serif";
+        ctx.fillText(cat.title, textLeftX, y + 40);
+
+        const maxTextW = cardX + cardW - textLeftX - 24;
+        ctx.fillStyle = chosenName ? "#ffffff" : "#64748b";
+        ctx.font = chosenName ? "800 26px Montserrat, sans-serif" : "600 21px Montserrat, sans-serif";
+        const displayChoice = chosenName ? fitText(ctx, chosenName, maxTextW) : "Голос не отдан";
+        ctx.fillText(displayChoice, textLeftX, y + 76);
+      }
+
+      // Подвал карточки
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8ea9c9";
+      ctx.font = "700 17px Montserrat, sans-serif";
+      ctx.fillText("ГОЛОСУЙ НА KAMIZCHUK.GITHUB.IO/DZR-SLAY", W / 2, H - 44);
+    }
+
+    $("open-ballot")?.addEventListener("click", async () => {
+      if (votes.size === 0) return;
+      playIceSound("open");
+      await renderBallotCard();
+      if (ballotModal && typeof ballotModal.showModal === "function") {
+        ballotModal.showModal();
+      }
+    });
+
+    $("ballot-close")?.addEventListener("click", () => {
+      playIceSound("tick");
+      ballotModal?.close();
+    });
+
+    $("ballot-download")?.addEventListener("click", () => {
+      playIceSound("vote");
+      const link = document.createElement("a");
+      link.download = "dzr-slay-my-choice.png";
+      link.href = ballotCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    $("ballot-copy")?.addEventListener("click", async () => {
+      const btn = $("ballot-copy");
+      try {
+        const blob = await new Promise(res => ballotCanvas.toBlob(res, "image/png"));
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        playIceSound("vote");
+        btn.textContent = "Скопировано!";
+        setTimeout(() => { btn.textContent = "Скопировать"; }, 1800);
+      } catch {
+        btn.textContent = "Нажми «Скачать PNG»";
+        setTimeout(() => { btn.textContent = "Скопировать"; }, 2200);
+      }
+    });
+
     function setIndex(nextIndex) {
       const total = categories.length;
       activeIndex = ((nextIndex % total) + total) % total;
       candPage = 0;
+      playIceSound("tick");
       render();
     }
 
@@ -1300,6 +1796,7 @@
       const list = nomineesByCategory[categories[activeIndex].id] || [];
       const totalPages = Math.max(1, Math.ceil(list.length / CANDS_PER_PAGE));
       candPage = ((nextPage % totalPages) + totalPages) % totalPages;
+      playIceSound("tick");
       render();
     }
 
@@ -1410,6 +1907,7 @@
         $("modal-confirm").addEventListener("click", onConfirm);
         $("modal-cancel").addEventListener("click", onCancel);
         modal.addEventListener("close", onClose);
+        playIceSound("open");
         modal.showModal();
       });
     }
@@ -1423,6 +1921,15 @@
       account.textContent = user ? "Выйти" : "Войти через Discord";
       account.disabled = !db || authBusy;
       $("category-title").textContent = active.title;
+
+      const ballotProgress = $("ballot-progress");
+      const openBallotBtn = $("open-ballot");
+      if (ballotProgress) {
+        ballotProgress.innerHTML = `Выбрано номинаций: <strong>${votes.size} из ${total}</strong>`;
+      }
+      if (openBallotBtn) {
+        openBallotBtn.disabled = votes.size === 0;
+      }
 
       /* Обновляем счётчик 01 / 09 */
       const curStr = String(activeIndex + 1).padStart(2, "0");
@@ -1507,30 +2014,50 @@
         card.disabled = busy || !user || !votesLoaded || picked !== undefined;
 
         const frame = el("div", "cand-avatar-frame");
-        const avatar = el("div", "cand-avatar");
         if (Array.isArray(nominee.photos) && nominee.photos.length) {
-          avatar.classList.add("is-duo");
-          for (const src of nominee.photos) {
+          frame.classList.add("is-duo-frame");
+          const pair = el("div", "duo-pair");
+          const parts = name.split("&").map(s => s.trim());
+          nominee.photos.forEach((src, idx) => {
+            const member = el("div", "duo-member");
+            const inner = el("div", "duo-member-inner");
+            const fallbackLabel = (parts[idx] || name).slice(0, 2).toUpperCase();
+            if (src) {
+              const img = document.createElement("img");
+              img.src = encodeURI(src);
+              img.alt = parts[idx] || name;
+              img.loading = "lazy";
+              img.onerror = () => {
+                img.remove();
+                inner.textContent = fallbackLabel;
+              };
+              inner.append(img);
+            } else {
+              inner.textContent = fallbackLabel;
+            }
+            member.append(inner);
+            pair.append(member);
+          });
+          const badge = el("span", "duo-badge", active.id === "couple" ? "♥" : "❄");
+          pair.append(badge);
+          frame.append(pair);
+        } else {
+          const avatar = el("div", "cand-avatar");
+          if (nominee.photo) {
             const img = document.createElement("img");
-            img.src = encodeURI(src);
+            img.src = encodeURI(nominee.photo);
             img.alt = name;
             img.loading = "lazy";
+            img.onerror = () => {
+              img.remove();
+              avatar.textContent = name.slice(0, 2).toUpperCase();
+            };
             avatar.append(img);
-          }
-        } else if (nominee.photo) {
-          const img = document.createElement("img");
-          img.src = encodeURI(nominee.photo);
-          img.alt = name;
-          img.loading = "lazy";
-          img.onerror = () => {
-            img.remove();
+          } else {
             avatar.textContent = name.slice(0, 2).toUpperCase();
-          };
-          avatar.append(img);
-        } else {
-          avatar.textContent = name.slice(0, 2).toUpperCase();
+          }
+          frame.append(avatar);
         }
-        frame.append(avatar);
 
         const info = el("div", "cand-info");
         const label = el("strong", "", name);
@@ -1597,6 +2124,7 @@
         if (error) throw error;
 
         votes.set(category.id, name);
+        playIceSound("vote");
         status.textContent = `Голос за ${name} принят. Номинация: «${category.title}».`;
       } catch (error) {
         if (error.code === "23505") {
