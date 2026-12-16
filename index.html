@@ -513,10 +513,15 @@
 
     #candidates {
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 18px;
       align-items: stretch;
+    }
+    #candidates .candidate {
+      flex: 0 1 calc((100% - 36px) / 3);
+      min-width: 0;
     }
 
     .empty-state {
@@ -1010,7 +1015,7 @@
     }
 
     @media (max-width: 860px) {
-      #candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #candidates .candidate { flex-basis: calc((100% - 18px) / 2); }
       .info-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .topbar-inner { grid-template-columns: auto 1fr; }
@@ -1018,7 +1023,7 @@
       .carousel-item.is-next { transform: translateX(200px) scale(0.5); }
     }
     @media (max-width: 560px) {
-      #candidates { grid-template-columns: 1fr; }
+      #candidates .candidate { flex-basis: 100%; }
       .carousel-stage { height: 270px; }
       .carousel-icon { width: 140px; height: 130px; }
       .carousel-item.is-prev { transform: translateX(-145px) scale(0.45); }
@@ -1356,6 +1361,7 @@
     const nomineesByCategory = {
       king: [
         { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
+        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "Tarelixx", photo: "avatars/tarelix.png" },
         { name: "лёва", photo: "avatars/lev.png" },
         { name: "Derzonk", photo: "avatars/derzonk.png" },
@@ -1365,7 +1371,6 @@
         { name: "XzonTik", photo: "avatars/xzontix.png" },
         { name: "клюква", photo: "avatars/klukva.png" },
         { name: "Ceed", photo: "avatars/ceed.png" },
-        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "Kefir_bro", photo: "avatars/kefir_bro.png" },
         { name: "St1k", photo: "avatars/st1k.png" },
         { name: "санчез", photo: "avatars/санчез.png" },
@@ -1432,6 +1437,7 @@
       dota2: [],
       rust: [
         { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
+        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "Tarelixx", photo: "avatars/tarelix.png" },
         { name: "Derzonk", photo: "avatars/derzonk.png" },
         { name: "Туалетный воитель", photo: "avatars_2/туалетный воитель.png" },
@@ -1440,7 +1446,6 @@
         { name: "XzonTik", photo: "avatars/xzontix.png" },
         { name: "клюква", photo: "avatars/klukva.png" },
         { name: "Ceed", photo: "avatars/ceed.png" },
-        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "BOT", photo: "avatars/BOT.png" },
         { name: "Kefir_bro", photo: "avatars/kefir_bro.png" },
         { name: "St1k", photo: "avatars/st1k.png" },
@@ -1470,6 +1475,7 @@
       ],
       minecraft: [
         { name: "лёва", photo: "avatars/lev.png" },
+        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "Tarelixx", photo: "avatars/tarelix.png" },
         { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
         { name: "Derzonk", photo: "avatars/derzonk.png" },
@@ -1478,7 +1484,6 @@
         { name: "Lak3r", photo: "avatars/lak3r.png" },
         { name: "XzonTik", photo: "avatars/xzontix.png" },
         { name: "Ceed", photo: "avatars/ceed.png" },
-        { name: "Kamizu", photo: "avatars/kamizu.png" },
         { name: "санчез", photo: "avatars/санчез.png" },
         { name: "Dumas01", photo: "avatars_2/dumas01.png" },
         { name: "Мопс", photo: "avatars/mops.png" }
