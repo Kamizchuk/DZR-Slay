@@ -1160,7 +1160,7 @@
       <div class="voting-stage">
         <div class="stage-header">
           <h3 id="category-title">КОРОЛЬ ГОДА</h3>
-          <p id="status" role="status">Проверяем вход…</p>
+          <p id="status" role="status">Войди через Discord, чтобы проголосовать.</p>
         </div>
 
         <div class="cand-carousel-wrap">
@@ -2080,8 +2080,8 @@
         const pill = el("span", "cand-pill",
           chosen ? "❄ Твой голос"
           : picked !== undefined ? "Голос уже отдан"
+          : (!user && !authBusy) ? "Нужен вход через Discord"
           : busy ? "Загрузка…"
-          : !user ? "Нужен вход через Discord"
           : !votesLoaded ? "Голоса не загружены"
           : "Отдать голос"
         );
