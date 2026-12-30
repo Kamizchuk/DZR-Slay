@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040810">
-  <title>DZR SLAY — Главная премия сообщества DZR-World</title>
+  <title>DZR SLAY — Итоги главной премии сообщества DZR-World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,900&display=swap">
@@ -20,6 +20,10 @@
       --ice-bright: #bae6fd;
       --ice-deep: #0369a1;
       --frost: #7dd3fc;
+      --gold: #facc15;
+      --gold-soft: #fef08a;
+      --silver: #e2e8f0;
+      --bronze: #fdba74;
       --line: rgba(125, 211, 252, 0.22);
       --line-strong: rgba(186, 230, 253, 0.72);
       --ease: cubic-bezier(.2, .8, .2, 1);
@@ -40,8 +44,9 @@
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
     button:disabled { cursor: default; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--ice-bright); outline-offset: 3px; }
+    [hidden] { display: none !important; }
 
-    /* Фоновый снегопад */
+    /* Фоновый снегопад и конфетти */
     #snow {
       position: fixed;
       inset: 0;
@@ -49,6 +54,14 @@
       height: 100%;
       pointer-events: none;
       z-index: 2;
+    }
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
     }
 
     /* Шапка */
@@ -58,7 +71,7 @@
       left: 0;
       right: 0;
       z-index: 20;
-      background: linear-gradient(180deg, rgba(4, 8, 16, 0.94) 0%, rgba(4, 8, 16, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(4, 8, 16, 0.94) 0%, rgba(4, 8, 16, 0.8) 100%);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(56, 189, 248, 0.16);
     }
@@ -74,14 +87,41 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      gap: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(235, 246, 255, 0.78);
+      color: rgba(235, 246, 255, 0.72);
+    }
+    .nav-links a {
+      position: relative;
+      padding: 6px 2px;
+      transition: color .2s;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--ice-bright); }
+    .nav-links a.is-active {
+      color: #ffffff;
+    }
+    .nav-links a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ice), var(--ice-bright));
+      box-shadow: 0 0 10px var(--ice);
+    }
+    .nav-links a.nav-results-link {
+      color: var(--gold-soft);
+    }
+    .nav-links a.nav-results-link.is-active::after {
+      background: linear-gradient(90deg, #f59e0b, var(--gold), var(--gold-soft));
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+    }
 
     .brand-pill {
       display: inline-flex;
@@ -123,11 +163,12 @@
       border-radius: 999px;
       border: 1px solid rgba(125, 211, 252, 0.55);
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(3, 105, 161, 0.18));
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fff;
+      white-space: nowrap;
       transition: background .2s, border-color .2s, box-shadow .2s;
     }
     #account:hover:not(:disabled) {
@@ -140,15 +181,15 @@
     /* HERO секция */
     .hero {
       position: relative;
-      min-height: 90svh;
+      min-height: 76svh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 110px 20px 80px;
+      padding: 108px 20px 64px;
       background:
-        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(56, 189, 248, 0.68) 0%, rgba(14, 116, 144, 0.46) 36%, rgba(8, 25, 48, 0.5) 66%, #040810 100%),
+        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(56, 189, 248, 0.62) 0%, rgba(14, 116, 144, 0.42) 36%, rgba(8, 25, 48, 0.5) 66%, #040810 100%),
         linear-gradient(180deg, #071426 0%, #040810 100%);
       overflow: hidden;
     }
@@ -173,8 +214,8 @@
 
     .crystal-emblem {
       position: relative;
-      width: min(440px, 86vw);
-      margin-bottom: -44px;
+      width: min(390px, 82vw);
+      margin-bottom: -40px;
       filter: drop-shadow(0 0 42px rgba(56, 189, 248, 0.75));
       animation: floatCrystal 6s ease-in-out infinite;
     }
@@ -196,7 +237,7 @@
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 24px rgba(56, 189, 248, 0.65);
       font-weight: 900;
       font-style: italic;
-      font-size: clamp(0.85rem, 2vw, 1.15rem);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fff;
@@ -214,7 +255,7 @@
       font-family: "Montserrat", sans-serif;
       font-weight: 900;
       font-style: italic;
-      font-size: clamp(3.6rem, 12vw, 7.6rem);
+      font-size: clamp(3.4rem, 11.5vw, 7.2rem);
       line-height: 0.9;
       letter-spacing: -0.02em;
       text-transform: uppercase;
@@ -227,76 +268,41 @@
     }
 
     .hero-subtitle {
-      margin: 20px 0 30px;
+      margin: 18px 0 24px;
       font-family: "Cinzel", Georgia, serif;
       font-weight: 700;
-      font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+      font-size: clamp(1.05rem, 2.6vw, 1.55rem);
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: #e0f2fe;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
 
-
-    .hero-countdown {
-      margin: 0 0 28px;
-      display: flex;
-      flex-direction: column;
+    .hero-status-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-    }
-    .countdown-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ice-bright);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-    .countdown-grid {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .cd-box {
-      min-width: 68px;
-      padding: 10px 12px 9px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.42);
-      background: linear-gradient(180deg, rgba(14, 34, 62, 0.82) 0%, rgba(5, 12, 24, 0.92) 100%);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(186, 230, 253, 0.25);
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .cd-val {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1.3rem, 3.2vw, 1.85rem);
-      line-height: 1;
-      color: #ffffff;
-      text-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
-    }
-    .cd-unit {
-      font-size: 0.62rem;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 26px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.52);
+      background: linear-gradient(180deg, rgba(120, 53, 15, 0.36), rgba(15, 23, 42, 0.88));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 26px rgba(250, 204, 21, 0.16);
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--gold-soft);
     }
-    .cd-sep {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: var(--ice);
-      opacity: 0.75;
-      margin-top: -12px;
-    }
-    @media (max-width: 440px) {
-      .cd-box { min-width: 56px; padding: 8px 8px; }
-      .countdown-grid { gap: 6px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
     }
 
     .crystal-cta {
@@ -304,9 +310,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 15px 42px;
+      gap: 8px;
+      padding: 15px 40px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #fff;
@@ -327,15 +334,90 @@
       transform: translateY(-2px) scale(1.02);
       filter: brightness(1.14);
     }
+    .crystal-cta.is-gold {
+      color: #1c1100;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ca8a04 100%);
+      box-shadow: 0 0 34px rgba(250, 204, 21, 0.48);
+    }
+    .crystal-cta.is-gold::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 48%, rgba(120, 53, 15, 0.18));
+    }
 
-    /* Секция номинаций */
+    .ghost-cta {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      background: rgba(8, 19, 36, 0.72);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ice-bright);
+      transition: background .2s, border-color .2s, transform .2s var(--ease);
+    }
+    .ghost-cta:hover {
+      border-color: var(--ice-bright);
+      background: rgba(56, 189, 248, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Переключатель вкладок (работает и на ПК, и на телефоне) */
+    .tab-bar-wrap {
+      position: relative;
+      z-index: 4;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(7, 15, 28, 0.92);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: background .22s, color .22s, box-shadow .22s, border-color .22s;
+      border: 1px solid transparent;
+    }
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .tab-btn.is-active {
+      color: #fff;
+      border-color: rgba(186, 230, 253, 0.65);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.36), rgba(3, 105, 161, 0.5));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
+    }
+    .tab-btn.tab-results.is-active {
+      color: #1c1100;
+      border-color: rgba(254, 240, 138, 0.9);
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 58%, #d97706 100%);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
+    }
+
+    /* Общие секции */
     .section {
       position: relative;
       z-index: 3;
       max-width: 1180px;
       margin-inline: auto;
-      padding: 64px 20px 40px;
-      scroll-margin-top: 68px;
+      padding: 46px 20px 44px;
+      scroll-margin-top: 72px;
     }
 
     .section-heading {
@@ -352,6 +434,611 @@
       color: transparent;
       filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.28));
     }
+    .section-heading.is-gold {
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 4px 20px rgba(250, 204, 21, 0.28));
+    }
+    .section-lead {
+      text-align: center;
+      margin: 0 auto 28px;
+      max-width: 680px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ====== ВКЛАДКА «ИТОГИ ГОДА» ====== */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(8, 17, 32, 0.9);
+    }
+    .mode-btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .mode-btn:hover { color: #fff; }
+    .mode-btn.is-active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.34), rgba(3, 105, 161, 0.48));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.26);
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      background: rgba(9, 20, 38, 0.8);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ice-bright);
+    }
+    .stat-chip strong {
+      color: #fff;
+    }
+
+    /* Сцена церемонии (3 -> 2 -> 1) */
+    .ceremony-stage {
+      border-radius: 24px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(11, 22, 40, 0.94), rgba(4, 9, 18, 0.98));
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+      padding: clamp(20px, 3.8vw, 38px);
+    }
+
+    .ceremony-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .ceremony-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      background: rgba(6, 14, 28, 0.75);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+    }
+    .ceremony-pill:hover {
+      border-color: rgba(186, 230, 253, 0.5);
+      color: #fff;
+    }
+    .ceremony-pill.is-done {
+      border-color: rgba(250, 204, 21, 0.48);
+      color: var(--gold-soft);
+    }
+    .ceremony-pill.is-active {
+      border-color: #bae6fd;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.36), rgba(3, 105, 161, 0.46));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .ceremony-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .ceremony-icon {
+      width: 96px;
+      height: 88px;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.5));
+      margin-bottom: 6px;
+    }
+    .ceremony-step-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ice-bright);
+      margin-bottom: 6px;
+    }
+    .ceremony-nom-title {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .ceremony-note {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      min-height: 1.25em;
+    }
+
+    /* Слоты 1 -> 2 -> 3 места (на ПК отображаются как 1 сверху, 2/3 ниже, либо в порядке раскрытия сверху вниз) */
+    .ceremony-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .rank-slot {
+      border-radius: 20px;
+      padding: 20px 20px 22px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: rgba(6, 13, 25, 0.68);
+      transition: transform .45s var(--ease), opacity .45s var(--ease), border-color .35s, box-shadow .35s;
+    }
+    .rank-slot.is-locked {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-style: dashed;
+      border-color: rgba(125, 211, 252, 0.22);
+      background: rgba(6, 13, 25, 0.45);
+      opacity: 0.72;
+    }
+    .rank-slot.is-locked .locked-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rank-slot.is-revealed {
+      animation: revealPop .52s var(--ease);
+    }
+    @keyframes revealPop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .rank-slot.place-1.is-revealed {
+      border-color: rgba(250, 204, 21, 0.72);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 15%, rgba(250, 204, 21, 0.24), transparent 72%),
+        linear-gradient(180deg, rgba(66, 39, 10, 0.72) 0%, rgba(10, 18, 32, 0.96) 100%);
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.24), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+    .rank-slot.place-2.is-revealed {
+      border-color: rgba(226, 232, 240, 0.55);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 15%, rgba(226, 232, 240, 0.16), transparent 72%),
+        linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(8, 16, 30, 0.95) 100%);
+      box-shadow: 0 0 28px rgba(148, 163, 184, 0.18), inset 0 1px 0 rgba(241, 245, 249, 0.3);
+    }
+    .rank-slot.place-3.is-revealed {
+      border-color: rgba(253, 186, 116, 0.5);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 15%, rgba(234, 88, 12, 0.16), transparent 72%),
+        linear-gradient(180deg, rgba(67, 29, 14, 0.65) 0%, rgba(8, 16, 30, 0.95) 100%);
+      box-shadow: 0 0 24px rgba(234, 88, 12, 0.18), inset 0 1px 0 rgba(253, 186, 116, 0.25);
+    }
+
+    .rank-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .place-1 .rank-badge {
+      color: #1c1100;
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+    }
+    .place-2 .rank-badge {
+      color: #0f172a;
+      background: linear-gradient(180deg, #f8fafc, #94a3b8);
+    }
+    .place-3 .rank-badge {
+      color: #271203;
+      background: linear-gradient(180deg, #fed7aa, #ea580c);
+    }
+    .rank-votes-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ice-bright);
+    }
+    .place-1 .rank-votes-tag { color: var(--gold-soft); }
+
+    .rank-members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    .winner-card {
+      flex: 0 1 230px;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 11, 22, 0.65);
+    }
+    .place-1 .winner-card {
+      flex-basis: 265px;
+      border-color: rgba(250, 204, 21, 0.38);
+      background: rgba(24, 16, 4, 0.55);
+    }
+
+    .winner-avatar-wrap {
+      width: 98px;
+      height: 98px;
+      padding: 3px;
+      border-radius: 22px;
+      margin-bottom: 12px;
+      background: linear-gradient(145deg, #bae6fd, #38bdf8, #075985);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .place-1 .winner-avatar-wrap {
+      width: 122px;
+      height: 122px;
+      background: linear-gradient(145deg, #fef08a, #facc15, #b45309);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+    }
+    .place-2 .winner-avatar-wrap {
+      background: linear-gradient(145deg, #ffffff, #cbd5e1, #475569);
+    }
+    .place-3 .winner-avatar-wrap {
+      background: linear-gradient(145deg, #ffedd5, #fb923c, #9a3412);
+    }
+    .winner-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #173052, #07101f);
+      display: grid;
+      place-items: center;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ice-bright);
+    }
+    .winner-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .winner-avatar-wrap.is-duo-frame {
+      width: 170px;
+      height: 96px;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .place-1 .winner-avatar-wrap.is-duo-frame {
+      width: 196px;
+      height: 112px;
+      box-shadow: none;
+    }
+    .winner-avatar-wrap.is-duo-frame .duo-member {
+      width: 86px;
+      height: 86px;
+    }
+    .place-1 .winner-avatar-wrap.is-duo-frame .duo-member {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(145deg, #fef08a, #facc15, #b45309);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 22px rgba(250, 204, 21, 0.42);
+    }
+    .place-2 .winner-avatar-wrap.is-duo-frame .duo-member {
+      background: linear-gradient(145deg, #ffffff, #cbd5e1, #475569);
+    }
+    .place-3 .winner-avatar-wrap.is-duo-frame .duo-member {
+      background: linear-gradient(145deg, #ffedd5, #fb923c, #9a3412);
+    }
+
+    .winner-name {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #fff;
+      word-break: break-word;
+    }
+    .place-1 .winner-name {
+      font-size: 1.16rem;
+      color: var(--gold-soft);
+    }
+    .winner-votes {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .place-1 .winner-votes { color: #fde68a; }
+
+    .ceremony-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(125, 211, 252, 0.16);
+    }
+    .ceremony-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .reveal-btn {
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      transition: transform .2s var(--ease), filter .2s;
+    }
+    .reveal-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    .reveal-btn.is-gold {
+      color: #1c1100;
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+    }
+    .ceremony-hint {
+      text-align: center;
+      margin: 14px 0 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Сетка всех итогов (Пьедестал) */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .podium-card {
+      border-radius: 22px;
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(11, 22, 40, 0.94), rgba(5, 10, 20, 0.97));
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.14);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .podium-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+    }
+    .podium-cat-icon {
+      width: 48px;
+      height: 44px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+    .podium-card-head h3 {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .podium-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .podium-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 13, 25, 0.72);
+    }
+    .podium-row.place-1 {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.36), rgba(10, 18, 32, 0.85));
+    }
+    .podium-row.place-2 {
+      border-color: rgba(203, 213, 225, 0.28);
+    }
+    .podium-row.place-3 {
+      border-color: rgba(253, 186, 116, 0.28);
+    }
+    .podium-mini-rank {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .podium-row.place-1 .podium-mini-rank {
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      color: #1c1100;
+    }
+    .podium-row.place-2 .podium-mini-rank {
+      background: linear-gradient(180deg, #f8fafc, #94a3b8);
+      color: #0f172a;
+    }
+    .podium-row.place-3 .podium-mini-rank {
+      background: linear-gradient(180deg, #fed7aa, #ea580c);
+      color: #271203;
+    }
+
+    .podium-mini-av {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #132847;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      display: grid;
+      place-items: center;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ice-bright);
+    }
+    .podium-mini-av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .podium-duo-av {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .podium-duo-av .podium-mini-av:last-child {
+      margin-left: -14px;
+      border-color: rgba(254, 240, 138, 0.55);
+    }
+
+    .podium-row-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .podium-row-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      word-break: break-word;
+    }
+    .podium-row.place-1 .podium-row-name {
+      color: var(--gold-soft);
+    }
+    .podium-row-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .podium-votes {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ice-bright);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      white-space: nowrap;
+    }
+    .podium-row.place-1 .podium-votes {
+      color: var(--gold-soft);
+      background: rgba(250, 204, 21, 0.14);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .results-ballot-banner {
+      margin-top: 24px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(9, 21, 39, 0.88);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .results-ballot-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .results-ballot-banner strong { color: #fff; }
+
+    /* Плашка о закрытом голосовании */
+    .closed-banner {
+      margin-bottom: 22px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(250, 204, 21, 0.44);
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.32), rgba(15, 23, 42, 0.88));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 0.84rem;
+      color: var(--gold-soft);
+    }
+    .closed-banner strong { color: #fff; }
 
     /* Карусель номинаций */
     .nom-carousel {
@@ -392,7 +1079,6 @@
       filter: drop-shadow(0 0 36px rgba(56, 189, 248, 0.55));
       cursor: default;
     }
-
     .carousel-item.is-prev {
       z-index: 3;
       transform: translateX(-290px) scale(0.56);
@@ -412,7 +1098,6 @@
       opacity: 0.52;
       filter: brightness(0.9) saturate(0.9);
     }
-
     .carousel-item.is-hidden-left {
       z-index: 1;
       transform: translateX(-520px) scale(0.35);
@@ -433,7 +1118,6 @@
       place-items: center;
       margin-bottom: 10px;
     }
-
     .carousel-title {
       font-family: "Cinzel", Georgia, serif;
       font-weight: 700;
@@ -446,10 +1130,7 @@
       line-height: 1.25;
       transition: opacity .35s;
     }
-    .carousel-item:not(.is-center) .carousel-title {
-      opacity: 0;
-    }
-
+    .carousel-item:not(.is-center) .carousel-title { opacity: 0; }
     .carousel-vote-tag {
       margin-top: 8px;
       font-size: 0.72rem;
@@ -464,9 +1145,7 @@
       opacity: 0;
       transition: opacity .35s;
     }
-    .carousel-item.is-center .carousel-vote-tag.has-vote {
-      opacity: 1;
-    }
+    .carousel-item.is-center .carousel-vote-tag.has-vote { opacity: 1; }
 
     .carousel-controls {
       display: flex;
@@ -475,7 +1154,6 @@
       gap: 22px;
       margin-top: 6px;
     }
-
     .arrow-crystal {
       width: 44px;
       height: 38px;
@@ -488,9 +1166,7 @@
       transform: scale(1.12);
       filter: drop-shadow(0 0 18px rgba(186, 230, 253, 0.85));
     }
-    .arrow-crystal:active {
-      transform: scale(0.95);
-    }
+    .arrow-crystal:active { transform: scale(0.95); }
 
     .carousel-counter {
       font-family: "Cinzel", Georgia, serif;
@@ -501,10 +1177,7 @@
       min-width: 84px;
       text-align: center;
     }
-    .carousel-counter strong {
-      color: #bae6fd;
-      font-weight: 700;
-    }
+    .carousel-counter strong { color: #bae6fd; font-weight: 700; }
 
     .carousel-dots {
       display: flex;
@@ -521,16 +1194,14 @@
       transition: transform .2s, background .2s, box-shadow .2s;
       padding: 0;
     }
-    .carousel-dot.voted {
-      background: rgba(56, 189, 248, 0.55);
-    }
+    .carousel-dot.voted { background: rgba(56, 189, 248, 0.55); }
     .carousel-dot[aria-current="true"] {
       background: #bae6fd;
       transform: scale(1.35);
       box-shadow: 0 0 10px #38bdf8;
     }
 
-    /* Панель голосования за кандидатов */
+    /* Панель кандидатов (архив / мой бюллетень) */
     .voting-stage {
       border-radius: 22px;
       border: 1px solid var(--line);
@@ -565,14 +1236,12 @@
       color: var(--muted);
     }
 
-    /* Витрина кандидатов в стиле карусели (по 3 на страницу) */
     .cand-carousel-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       user-select: none;
     }
-
     #candidates {
       width: 100%;
       display: flex;
@@ -585,7 +1254,6 @@
       flex: 0 1 calc((100% - 36px) / 3);
       min-width: 0;
     }
-
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -620,14 +1288,6 @@
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .candidate:hover:not(:disabled) {
-      transform: translateY(-4px);
-      border-color: var(--ice-bright);
-      background:
-        radial-gradient(ellipse 85% 60% at 50% 25%, rgba(56, 189, 248, 0.3), transparent 72%),
-        linear-gradient(180deg, rgba(22, 48, 86, 0.94) 0%, rgba(9, 20, 38, 0.98) 100%);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.35);
-    }
     .candidate.chosen {
       border-color: #bae6fd;
       background:
@@ -645,11 +1305,6 @@
       border-radius: 22px;
       background: linear-gradient(145deg, #bae6fd 0%, #38bdf8 45%, #075985 100%);
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-      transition: transform .25s var(--ease), box-shadow .25s;
-    }
-    .candidate:hover:not(:disabled) .cand-avatar-frame {
-      transform: scale(1.04);
-      box-shadow: 0 0 32px rgba(186, 230, 253, 0.6);
     }
     .cand-avatar {
       width: 100%;
@@ -664,7 +1319,8 @@
       color: var(--ice-bright);
       overflow: hidden;
     }
-    
+    .cand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .cand-avatar-frame.is-duo-frame {
       width: 184px;
       height: 102px;
@@ -674,9 +1330,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .candidate:hover:not(:disabled) .cand-avatar-frame.is-duo-frame {
-      box-shadow: none;
     }
     .duo-pair {
       display: flex;
@@ -691,26 +1344,10 @@
       border-radius: 20px;
       background: linear-gradient(145deg, #bae6fd 0%, #38bdf8 48%, #075985 100%);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.32);
-      transition: transform .25s var(--ease), box-shadow .25s;
       position: relative;
     }
-    .duo-member:first-child {
-      z-index: 2;
-      transform: rotate(-3deg);
-    }
-    .duo-member:last-child {
-      margin-left: -14px;
-      z-index: 1;
-      transform: rotate(3deg);
-    }
-    .candidate:hover:not(:disabled) .duo-member:first-child {
-      transform: translateX(-3px) rotate(-1.5deg);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 24px rgba(186, 230, 253, 0.55);
-    }
-    .candidate:hover:not(:disabled) .duo-member:last-child {
-      transform: translateX(3px) rotate(1.5deg);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 24px rgba(186, 230, 253, 0.55);
-    }
+    .duo-member:first-child { z-index: 2; transform: rotate(-3deg); }
+    .duo-member:last-child { margin-left: -14px; z-index: 1; transform: rotate(3deg); }
     .duo-member-inner {
       width: 100%;
       height: 100%;
@@ -724,12 +1361,7 @@
       font-size: 1.35rem;
       color: var(--ice-bright);
     }
-    .duo-member-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .duo-member-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .duo-badge {
       position: absolute;
       left: 50%;
@@ -747,30 +1379,6 @@
       font-size: 0.72rem;
       color: #fff;
       line-height: 1;
-    }
-    .modal-duo-photos {
-      display: none;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 auto 14px;
-    }
-    .modal-duo-photos.visible {
-      display: flex;
-    }
-    .modal-duo-photos img {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      border: 1px solid var(--line-strong);
-      object-fit: cover;
-      background: #132847;
-    }
-
-    .cand-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .cand-info {
@@ -799,28 +1407,18 @@
       width: 100%;
       padding: 9px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      background: rgba(56, 189, 248, 0.08);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ice-bright);
-      transition: background .2s, border-color .2s;
-    }
-    .candidate:hover:not(:disabled) .cand-pill {
-      background: linear-gradient(180deg, #38bdf8, #0284c7);
-      border-color: #e0f2fe;
-      color: #fff;
+      color: var(--muted);
     }
     .candidate.chosen .cand-pill {
       background: linear-gradient(180deg, #38bdf8, #0369a1);
       border-color: #ffffff;
       color: #fff;
-    }
-    .candidate:disabled:not(.chosen) .cand-pill {
-      opacity: 0.65;
-      color: var(--muted);
     }
 
     .cand-controls {
@@ -830,9 +1428,7 @@
       gap: 20px;
       margin-top: 24px;
     }
-    .cand-controls.hidden {
-      display: none;
-    }
+    .cand-controls.hidden { display: none; }
     .cand-dots {
       display: flex;
       flex-wrap: wrap;
@@ -841,11 +1437,9 @@
       gap: 8px;
       margin-top: 14px;
     }
-    .cand-dots.hidden {
-      display: none;
-    }
+    .cand-dots.hidden { display: none; }
 
-    /* Блок "О премии" */
+    /* Блок «О премии» */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -881,92 +1475,12 @@
       border-top: 1px solid rgba(125, 211, 252, 0.16);
       text-align: center;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    /* Модальное окно подтверждения голоса */
-    dialog#confirm-modal {
-      margin: auto;
-      padding: 0;
-      width: min(440px, calc(100% - 32px));
-      border-radius: 20px;
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(180deg, #0f213d 0%, #050b16 100%);
-      color: var(--text);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92), 0 0 40px rgba(56, 189, 248, 0.35);
-    }
-    dialog#confirm-modal::backdrop {
-      background: rgba(2, 5, 12, 0.82);
-      backdrop-filter: blur(6px);
-    }
-    .modal-body {
-      padding: 26px 24px 22px;
-      text-align: center;
-    }
-    .modal-photo {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      border: 1px solid var(--line-strong);
-      object-fit: cover;
-      background: #132847;
-      display: none;
-    }
-    .modal-photo.visible { display: block; }
-    .modal-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ice-bright);
-      margin: 0 0 6px;
-    }
-    .modal-title {
-      margin: 0 0 10px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: 1.35rem;
-      color: #fff;
-    }
-    .modal-text {
-      margin: 0 0 22px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn-secondary {
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
-    .btn-primary {
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #38bdf8, #0369a1);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
-    }
-    .btn-primary:hover { filter: brightness(1.12); }
-
-
+    /* Кнопки */
     .icon-btn {
       display: inline-flex;
       align-items: center;
@@ -984,10 +1498,7 @@
       background: rgba(56, 189, 248, 0.22);
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
     }
-    .icon-btn[aria-pressed="false"] {
-      opacity: 0.55;
-      color: var(--muted);
-    }
+    .icon-btn[aria-pressed="false"] { opacity: 0.55; color: var(--muted); }
 
     .ballot-bar {
       margin-top: 24px;
@@ -999,14 +1510,8 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .ballot-progress {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .ballot-progress strong {
-      color: var(--ice-bright);
-    }
+    .ballot-progress { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    .ballot-progress strong { color: var(--ice-bright); }
     .btn-ballot {
       display: inline-flex;
       align-items: center;
@@ -1028,10 +1533,36 @@
       filter: brightness(1.14);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
     }
-    .btn-ballot:disabled {
-      opacity: 0.48;
-    }
+    .btn-ballot:disabled { opacity: 0.48; }
 
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: background .2s;
+    }
+    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+    .btn-secondary:disabled { opacity: 0.4; }
+    .btn-primary {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+    .btn-primary:hover { filter: brightness(1.12); }
+
+    /* Модальные окна */
     dialog#ballot-modal {
       margin: auto;
       padding: 0;
@@ -1046,12 +1577,26 @@
       color: var(--text);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.94), 0 0 46px rgba(56, 189, 248, 0.38);
     }
-    dialog#ballot-modal::-webkit-scrollbar {
-      display: none;
-    }
+    dialog#ballot-modal::-webkit-scrollbar { display: none; }
     dialog#ballot-modal::backdrop {
       background: rgba(2, 5, 12, 0.85);
       backdrop-filter: blur(7px);
+    }
+    .modal-body { padding: 26px 24px 22px; text-align: center; }
+    .modal-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ice-bright);
+      margin: 0 0 6px;
+    }
+    .modal-title {
+      margin: 0 0 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #fff;
     }
     .ballot-modal-body {
       padding: 22px 22px 20px;
@@ -1081,10 +1626,10 @@
       grid-template-columns: 1fr 1fr auto;
       gap: 10px;
     }
-    @media (max-width: 560px) {
-      .ballot-actions { grid-template-columns: 1fr; }
-    }
 
+    @media (max-width: 900px) {
+      .podium-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
       #candidates .candidate { flex-basis: calc((100% - 18px) / 2); }
       .info-grid { grid-template-columns: 1fr; }
@@ -1099,6 +1644,10 @@
       .carousel-icon { width: 140px; height: 130px; }
       .carousel-item.is-prev { transform: translateX(-145px) scale(0.45); }
       .carousel-item.is-next { transform: translateX(145px) scale(0.45); }
+      .ballot-actions { grid-template-columns: 1fr; }
+      .ceremony-controls { justify-content: center; }
+      .tab-btn { padding: 9px 14px; font-size: 0.7rem; }
+      .results-toolbar { justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1130,12 +1679,14 @@
   </svg>
 
   <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
   <header class="topbar">
     <div class="topbar-inner">
       <nav class="nav-links" aria-label="Навигация">
-        <a href="#about">О премии</a>
-        <a href="#nominations">Номинации</a>
+        <a href="#results" class="nav-results-link" data-tab-link="results">Итоги года</a>
+        <a href="#nominations" data-tab-link="nominations">Номинации</a>
+        <a href="#about" data-tab-link="about">О премии</a>
       </nav>
 
       <a class="brand-pill" href="#top">
@@ -1191,28 +1742,95 @@
       </div>
 
       <h1 id="title" class="slay-title">DZR SLAY</h1>
-      <p class="hero-subtitle">Главная премия сообщества</p>
+      <p class="hero-subtitle">Итоги главной премии 2026</p>
 
-      <div class="hero-countdown" aria-label="Обратный отсчёт до окончания голосования">
-        <span class="countdown-label" id="countdown-label">До конца голосования · 30 декабря 20:00 (МСК)</span>
-        <div class="countdown-grid" id="countdown-grid">
-          <div class="cd-box"><span class="cd-val" id="cd-days">00</span><span class="cd-unit">Дней</span></div>
-          <span class="cd-sep" aria-hidden="true">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-hours">00</span><span class="cd-unit">Часов</span></div>
-          <span class="cd-sep" aria-hidden="true">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-mins">00</span><span class="cd-unit">Минут</span></div>
-          <span class="cd-sep" aria-hidden="true">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-secs">00</span><span class="cd-unit">Секунд</span></div>
-        </div>
+      <div class="hero-status-pill">
+        <span>🔒 Голосование завершено · 30 декабря 20:00 (МСК)</span>
       </div>
 
-      <a class="crystal-cta" href="#nominations">Перейти к голосованию</a>
+      <div class="hero-actions">
+        <a class="crystal-cta is-gold" href="#results" data-tab-link="results">Смотреть итоги года</a>
+        <a class="ghost-cta" href="#nominations" data-tab-link="nominations">Номинации и мой выбор</a>
+      </div>
     </div>
   </section>
 
+  <!-- Навигация по вкладкам (видна и на ПК, и на телефоне) -->
+  <div class="tab-bar-wrap">
+    <div class="tab-bar" role="tablist" aria-label="Разделы сайта">
+      <button type="button" class="tab-btn tab-results is-active" role="tab" aria-selected="true" data-tab-btn="results">🏆 Итоги года</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="nominations">Номинации</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="about">О премии</button>
+    </div>
+  </div>
+
   <main>
-    <section id="nominations" class="section" aria-labelledby="nominations-title">
+    <!-- ВКЛАДКА 1: ИТОГИ ГОДА -->
+    <section id="results" class="section site-tab-panel" data-panel="results" aria-labelledby="results-title">
+      <h2 id="results-title" class="section-heading is-gold">Итоги года</h2>
+      <p class="section-lead">Выбери режим показа: пошаговая церемония с раскрытием от 3-го к 1-му месту для просмотра в Discord или общий пьедестал по всем номинациям сразу.</p>
+
+      <div class="results-toolbar">
+        <div class="mode-switch" role="tablist" aria-label="Режим отображения итогов">
+          <button type="button" class="mode-btn is-active" id="mode-ceremony" role="tab" aria-selected="true">🎬 Церемония (3 → 2 → 1)</button>
+          <button type="button" class="mode-btn" id="mode-podium" role="tab" aria-selected="false">🏆 Все итоги сразу</button>
+        </div>
+
+        <div class="results-meta">
+          <span class="stat-chip">Номинаций: <strong>8</strong></span>
+          <span class="stat-chip">Первых мест: <strong>9</strong></span>
+          <span class="stat-chip">Призовых строк: <strong>27</strong></span>
+        </div>
+      </div>
+
+      <!-- Режим церемонии -->
+      <div id="ceremony-view" class="ceremony-stage">
+        <div class="ceremony-pills" id="ceremony-pills" aria-label="Выбор номинации на сцене"></div>
+
+        <div class="ceremony-head">
+          <div class="ceremony-icon" id="ceremony-icon"></div>
+          <span class="ceremony-step-label" id="ceremony-step-label">Номинация 01 / 08</span>
+          <h3 class="ceremony-nom-title" id="ceremony-nom-title">КОРОЛЬ ГОДА</h3>
+          <p class="ceremony-note" id="ceremony-note"></p>
+        </div>
+
+        <div class="ceremony-slots" id="ceremony-slots"></div>
+
+        <div class="ceremony-controls">
+          <div class="ceremony-nav-group">
+            <button type="button" class="btn-secondary" id="ceremony-prev">← Пред.</button>
+            <button type="button" class="btn-secondary" id="ceremony-reset">Сбросить</button>
+          </div>
+
+          <button type="button" class="reveal-btn" id="ceremony-reveal">Открыть следующее место</button>
+
+          <div class="ceremony-nav-group">
+            <button type="button" class="btn-secondary" id="ceremony-reveal-all">Открыть всю номинацию</button>
+            <button type="button" class="btn-secondary" id="ceremony-next">След. →</button>
+          </div>
+        </div>
+
+        <p class="ceremony-hint">Горячие клавиши: <strong>Пробел</strong> / <strong>Enter</strong> — раскрыть место, <strong>←</strong> / <strong>→</strong> — переключить номинацию.</p>
+      </div>
+
+      <!-- Режим всех итогов -->
+      <div id="podium-view" class="podium-grid" hidden></div>
+
+      <!-- Быстрый переход к карточке выбора для вошедших через Discord -->
+      <div class="results-ballot-banner" id="results-ballot-banner" hidden>
+        <p id="results-ballot-text">Ты авторизован через Discord.</p>
+        <button type="button" class="btn-ballot" id="results-open-ballot">Карточка моего выбора</button>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: НОМИНАЦИИ (АРХИВ + МОЙ ВЫБОР) -->
+    <section id="nominations" class="section site-tab-panel" data-panel="nominations" aria-labelledby="nominations-title" hidden>
       <h2 id="nominations-title" class="section-heading">Номинации</h2>
+
+      <div class="closed-banner" role="status">
+        <span>🔒 <strong>Голосование закрыто.</strong> Новые голоса больше не принимаются — ты можешь посмотреть архив участников и скачать свой бюллетень.</span>
+        <button type="button" class="btn-secondary" data-tab-link="results">Открыть итоги</button>
+      </div>
 
       <!-- Карусель выбора номинаций -->
       <div class="nom-carousel" role="region" aria-roledescription="карусель" aria-label="Выбор номинации">
@@ -1244,7 +1862,7 @@
       <div class="voting-stage">
         <div class="stage-header">
           <h3 id="category-title">КОРОЛЬ ГОДА</h3>
-          <p id="status" role="status">Войди через Discord, чтобы проголосовать.</p>
+          <p id="status" role="status">Голосование завершено. Войди через Discord, чтобы увидеть свой выбор.</p>
         </div>
 
         <div class="cand-carousel-wrap">
@@ -1285,46 +1903,31 @@
           </button>
         </div>
 
-        <noscript>Для голосования нужно включить JavaScript.</noscript>
+        <noscript>Для работы сайта нужно включить JavaScript.</noscript>
       </div>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-title">
+    <!-- ВКЛАДКА 3: О ПРЕМИИ -->
+    <section id="about" class="section site-tab-panel" data-panel="about" aria-labelledby="about-title" hidden>
       <h2 id="about-title" class="section-heading">О премии</h2>
       <div class="info-grid">
         <article class="info-box">
-          <h4>01 · Как голосовать</h4>
-          <p>Авторизуйся через свой аккаунт Discord по кнопке в правом верхнем углу. Это защищает голосование от накруток.</p>
+          <h4>01 · Итоги подведены</h4>
+          <p>Голосование DZR SLAY 2026 завершилось 30 декабря в 20:00 (МСК). Победители и призовые места опубликованы во вкладке «Итоги года».</p>
         </article>
         <article class="info-box">
-          <h4>02 · Правила выбора</h4>
-          <p>Доступны 8 номинаций. В каждой категории можно отдать только один голос — изменить выбор после подтверждения нельзя.</p>
+          <h4>02 · Подсчёт и ничьи</h4>
+          <p>Места распределялись автоматически через SQL-ранжирование по числу голосов. При равенстве голосов участники делят одно и то же место.</p>
         </article>
         <article class="info-box">
-          <h4>03 · Итоги DZR SLAY</h4>
-          <p>Все голоса фиксируются в реальном времени и будут объявлены на финальном стриме сообщества DZR-World.</p>
+          <h4>03 · Мой бюллетень</h4>
+          <p>Если ты голосовал через Discord, зайди в свой аккаунт — на вкладке «Номинации» по-прежнему можно открыть и скачать PNG-карточку своего выбора.</p>
         </article>
       </div>
     </section>
   </main>
 
-  <footer>DZR SLAY · Главная премия сообщества DZR-World</footer>
-
-  <!-- Модальное окно подтверждения выбора -->
-  <dialog id="confirm-modal" aria-labelledby="modal-title">
-    <div class="modal-body">
-      <img id="modal-photo" class="modal-photo" src="" alt="">
-      <div id="modal-duo-photos" class="modal-duo-photos"></div>
-      <p class="modal-eyebrow" id="modal-category">Номинация</p>
-      <h4 class="modal-title" id="modal-title">Подтвердить голос?</h4>
-      <p class="modal-text" id="modal-text"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="modal-cancel">Отмена</button>
-        <button type="button" class="btn-primary" id="modal-confirm">Отдать голос</button>
-      </div>
-    </div>
-  </dialog>
-
+  <footer>DZR SLAY · Главная премия сообщества DZR-World · Сайт спроектирован Kamizchuk.</footer>
 
   <!-- Модальное окно генератора карточки выбора -->
   <dialog id="ballot-modal" aria-labelledby="ballot-modal-title">
@@ -1346,8 +1949,9 @@
     const SUPABASE_URL = "https://ycjerktmxpenqlrldxct.supabase.co";
     const SUPABASE_KEY = "sb_publishable_K74fTaDU9LpIzNRV4xmfxA_p_7rCvan";
     const SITE_URL = "https://kamizchuk.github.io/DZR-Slay/";
+    const VOTING_CLOSED = true;
 
-    /* Ледяные иконки кристаллов для каждой из 9 номинаций */
+    /* Ледяные иконки кристаллов для 8 номинаций */
     const icons = {
       king: `
         <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
@@ -1421,7 +2025,6 @@
         </svg>`
     };
 
-    /* Порядок номинаций: сначала общие, все игры на английском и капсом в конце */
     const categories = [
       { id: "king", title: "КОРОЛЬ ГОДА" },
       { id: "queen", title: "КОРОЛЕВА ГОДА" },
@@ -1433,7 +2036,7 @@
       { id: "minecraft", title: "ЛУЧШИЙ ИГРОК MINECRAFT" }
     ];
 
-    /* Номинанты и пути к их аватаркам в папке avatars/ */
+    /* Номинанты и пути к аватаркам в avatars/ и avatars_2/ */
     const nomineesByCategory = {
       king: [
         { name: "Bezsoff jr1337", photo: "avatars/bezsoff.png" },
@@ -1586,17 +2189,66 @@
       ]
     };
 
+    /* Итоги из Supabase (27 строк, все 8 номинаций) */
+    const resultsByCategory = {
+      king: [
+        { place: 1, candidate: "Tarelixx", votes: 4 },
+        { place: 2, candidate: "Bezsoff jr1337", votes: 2 },
+        { place: 2, candidate: "Derzonk", votes: 2 },
+        { place: 2, candidate: "Kamizu", votes: 2 }
+      ],
+      queen: [
+        { place: 1, candidate: "ksenia (Happy)", votes: 5 },
+        { place: 2, candidate: "bedolaga", votes: 3 },
+        { place: 2, candidate: "kselentii", votes: 3 }
+      ],
+      duo: [
+        { place: 1, candidate: "лёва & клюква", votes: 5 },
+        { place: 2, candidate: "Derzonk & Bezsoff jr1337", votes: 3 },
+        { place: 2, candidate: "Tarelixx & Ceed", votes: 3 }
+      ],
+      cs2: [
+        { place: 1, candidate: "Bezsoff jr1337", votes: 4 },
+        { place: 1, candidate: "Kamizu", votes: 4 },
+        { place: 3, candidate: "Мопс", votes: 2 }
+      ],
+      dota2: [
+        { place: 1, candidate: "Ceed", votes: 4 },
+        { place: 2, candidate: "Степан Сергеевич", votes: 3 },
+        { place: 2, candidate: "тоже лёва", votes: 3 }
+      ],
+      rust: [
+        { place: 1, candidate: "Bezsoff jr1337", votes: 6 },
+        { place: 2, candidate: "Tarelixx", votes: 2 },
+        { place: 2, candidate: "Мопс", votes: 2 }
+      ],
+      fortnite: [
+        { place: 1, candidate: "Kamizu", votes: 5 },
+        { place: 2, candidate: "Bezsoff jr1337", votes: 2 },
+        { place: 2, candidate: "Ceed", votes: 2 },
+        { place: 2, candidate: "ksenia (Happy)", votes: 2 },
+        { place: 2, candidate: "Мопс", votes: 2 }
+      ],
+      minecraft: [
+        { place: 1, candidate: "Tarelixx", votes: 6 },
+        { place: 2, candidate: "Мопс", votes: 3 },
+        { place: 3, candidate: "Bezsoff jr1337", votes: 2 }
+      ]
+    };
+
     const $ = id => document.getElementById(id);
     const account = $("account"), status = $("status");
     const stage = $("carousel-stage"), dotsWrap = $("carousel-dots");
     const counter = $("carousel-counter"), grid = $("candidates");
     const candControls = $("cand-controls"), candCounter = $("cand-counter"), candDots = $("cand-dots");
-    const modal = $("confirm-modal");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Открываем по умолчанию первую номинацию */
-    let activeIndex = 0;
+    let activeTab = "results";
+    let resultsMode = "ceremony";
+    let ceremonyIndex = 0;
+    const revealedByCat = new Map(categories.map(c => [c.id, new Set()]));
 
+    let activeIndex = 0;
     const CANDS_PER_PAGE = 3;
     let candPage = 0;
 
@@ -1611,8 +2263,46 @@
       return node;
     }
 
+    function pluralVotes(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} голос`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} голоса`;
+      return `${n} голосов`;
+    }
 
-    /* Лёгкие ледяные звуковые эффекты (Web Audio API, без внешних файлов) */
+    function findNominee(catId, candidateName) {
+      const list = nomineesByCategory[catId] || [];
+      const exact = list.find(n => n.name === candidateName);
+      if (exact) return exact;
+      for (const arr of Object.values(nomineesByCategory)) {
+        const hit = arr.find(n => n.name === candidateName);
+        if (hit) return hit;
+      }
+      return { name: candidateName };
+    }
+
+    function getPlacesGrouped(catId) {
+      const rows = resultsByCategory[catId] || [];
+      const map = new Map();
+      for (const row of rows) {
+        if (!map.has(row.place)) map.set(row.place, []);
+        map.get(row.place).push(row);
+      }
+      return [...map.entries()].sort((a, b) => a[0] - b[0]); // [1, 2, 3]
+    }
+
+    function getRevealOrder(catId) {
+      return getPlacesGrouped(catId).map(([place]) => place).sort((a, b) => b - a); // [3, 2, 1]
+    }
+
+    function placeLabel(place, isTie) {
+      if (place === 1) return isTie ? "👑 1 место · Ничья" : "👑 1 место · Победитель";
+      if (place === 2) return isTie ? "🥈 2 место · Ничья" : "🥈 2 место";
+      return isTie ? "🥉 3 место · Ничья" : "🥉 3 место";
+    }
+
+    /* Звуковые эффекты (Web Audio API) */
     const soundToggleBtn = $("sound-toggle");
     let soundEnabled = localStorage.getItem("dzr_sound") !== "0";
     let audioCtx = null;
@@ -1625,14 +2315,12 @@
     }
     updateSoundIcon();
 
-    if (soundToggleBtn) {
-      soundToggleBtn.addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        localStorage.setItem("dzr_sound", soundEnabled ? "1" : "0");
-        updateSoundIcon();
-        if (soundEnabled) playIceSound("tick");
-      });
-    }
+    soundToggleBtn?.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("dzr_sound", soundEnabled ? "1" : "0");
+      updateSoundIcon();
+      if (soundEnabled) playIceSound("tick");
+    });
 
     function playIceSound(type = "tick") {
       if (!soundEnabled || reduced.matches) return;
@@ -1648,9 +2336,7 @@
           const gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, start);
-          if (endFreq !== freq) {
-            osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
-          }
+          if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
           gain.gain.setValueAtTime(0.0001, start);
           gain.gain.linearRampToValueAtTime(gainPeak, start + 0.012);
           gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
@@ -1672,6 +2358,389 @@
           playTone(2093.0, now + 0.18, 0.55, 0.04);
         }
       } catch {}
+    }
+
+    /* Конфетти для победителей */
+    let confettiParticles = [];
+    let confettiFrame = 0;
+
+    function launchConfetti() {
+      if (reduced.matches) return;
+      const canvas = $("confetti");
+      const ctx = canvas?.getContext("2d");
+      if (!ctx) return;
+
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const W = innerWidth;
+      const H = innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const colors = ["#facc15", "#fef08a", "#38bdf8", "#bae6fd", "#ffffff", "#f59e0b"];
+      const origins = [
+        { x: W * 0.18, y: H * 0.42 },
+        { x: W * 0.5, y: H * 0.28 },
+        { x: W * 0.82, y: H * 0.42 }
+      ];
+
+      for (const o of origins) {
+        for (let i = 0; i < 42; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
+          const speed = 5 + Math.random() * 9.5;
+          confettiParticles.push({
+            x: o.x,
+            y: o.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - Math.random() * 2,
+            w: 5 + Math.random() * 6,
+            h: 8 + Math.random() * 7,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.28,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1
+          });
+        }
+      }
+
+      if (confettiFrame) return;
+      const tick = () => {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        confettiParticles = confettiParticles.filter(p => p.y < innerHeight + 40 && p.alpha > 0.04);
+        for (const p of confettiParticles) {
+          p.vy += 0.24;
+          p.vx *= 0.99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > innerHeight * 0.72) p.alpha -= 0.025;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiFrame = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          confettiFrame = 0;
+        }
+      };
+      confettiFrame = requestAnimationFrame(tick);
+    }
+
+    /* Вкладки */
+    function switchTab(tabName, shouldScroll = false) {
+      const valid = ["results", "nominations", "about"];
+      activeTab = valid.includes(tabName) ? tabName : "results";
+
+      document.querySelectorAll("[data-panel]").forEach(sec => {
+        sec.hidden = sec.getAttribute("data-panel") !== activeTab;
+      });
+      document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-tab-btn") === activeTab;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+      });
+      document.querySelectorAll(".nav-links [data-tab-link]").forEach(link => {
+        link.classList.toggle("is-active", link.getAttribute("data-tab-link") === activeTab);
+      });
+
+      history.replaceState(history.state, "", `#${activeTab}`);
+      if (shouldScroll) {
+        const target = $(activeTab);
+        target?.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
+      }
+    }
+
+    document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playIceSound("tick");
+        switchTab(btn.getAttribute("data-tab-btn"), false);
+      });
+    });
+
+    document.querySelectorAll("[data-tab-link]").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        playIceSound("tick");
+        switchTab(link.getAttribute("data-tab-link"), true);
+      });
+    });
+
+    /* Сборка аватаров для церемонии и пьедестала */
+    function buildCeremonyAvatar(nominee, candidateName) {
+      const wrap = el("div", "winner-avatar-wrap");
+      if (Array.isArray(nominee.photos) && nominee.photos.length) {
+        wrap.classList.add("is-duo-frame");
+        const pair = el("div", "duo-pair");
+        const parts = candidateName.split("&").map(s => s.trim());
+        nominee.photos.forEach((src, idx) => {
+          const member = el("div", "duo-member");
+          const inner = el("div", "duo-member-inner");
+          const fb = (parts[idx] || candidateName).slice(0, 2).toUpperCase();
+          if (src) {
+            const img = document.createElement("img");
+            img.src = encodeURI(src);
+            img.alt = parts[idx] || candidateName;
+            img.loading = "lazy";
+            img.onerror = () => { img.remove(); inner.textContent = fb; };
+            inner.append(img);
+          } else {
+            inner.textContent = fb;
+          }
+          member.append(inner);
+          pair.append(member);
+        });
+        pair.append(el("span", "duo-badge", "❄"));
+        wrap.append(pair);
+      } else {
+        const inner = el("div", "winner-avatar-inner");
+        const fb = candidateName.slice(0, 2).toUpperCase();
+        if (nominee.photo) {
+          const img = document.createElement("img");
+          img.src = encodeURI(nominee.photo);
+          img.alt = candidateName;
+          img.loading = "lazy";
+          img.onerror = () => { img.remove(); inner.textContent = fb; };
+          inner.append(img);
+        } else {
+          inner.textContent = fb;
+        }
+        wrap.append(inner);
+      }
+      return wrap;
+    }
+
+    function buildMiniAvatar(nominee, candidateName) {
+      const makeSingle = (src, label) => {
+        const box = el("div", "podium-mini-av");
+        const fb = label.slice(0, 2).toUpperCase();
+        if (src) {
+          const img = document.createElement("img");
+          img.src = encodeURI(src);
+          img.alt = label;
+          img.loading = "lazy";
+          img.onerror = () => { img.remove(); box.textContent = fb; };
+          box.append(img);
+        } else {
+          box.textContent = fb;
+        }
+        return box;
+      };
+      if (Array.isArray(nominee.photos) && nominee.photos.length) {
+        const wrap = el("div", "podium-duo-av");
+        const parts = candidateName.split("&").map(s => s.trim());
+        nominee.photos.forEach((src, idx) => {
+          wrap.append(makeSingle(src, parts[idx] || candidateName));
+        });
+        return wrap;
+      }
+      return makeSingle(nominee.photo, candidateName);
+    }
+
+    /* Рендер режима церемонии (3 -> 2 -> 1) */
+    function renderCeremony() {
+      const pillsWrap = $("ceremony-pills");
+      const slotsWrap = $("ceremony-slots");
+      const cat = categories[ceremonyIndex];
+      const revealOrder = getRevealOrder(cat.id); // e.g. [3, 2, 1] or [2, 1] or [3, 1]
+      const groups = getPlacesGrouped(cat.id); // sorted [1, 2, 3]
+      const revealed = revealedByCat.get(cat.id);
+
+      pillsWrap.replaceChildren();
+      categories.forEach((c, idx) => {
+        const ord = getRevealOrder(c.id);
+        const rev = revealedByCat.get(c.id);
+        const isDone = ord.every(p => rev.has(p));
+        const pill = el("button", "ceremony-pill" + (idx === ceremonyIndex ? " is-active" : "") + (isDone ? " is-done" : ""));
+        pill.type = "button";
+        pill.textContent = `${String(idx + 1).padStart(2, "0")} · ${c.title}`;
+        pill.addEventListener("click", () => {
+          ceremonyIndex = idx;
+          playIceSound("tick");
+          renderCeremony();
+        });
+        pillsWrap.append(pill);
+      });
+
+      $("ceremony-icon").innerHTML = icons[cat.id] || "";
+      $("ceremony-step-label").textContent = `Номинация ${String(ceremonyIndex + 1).padStart(2, "0")} / ${String(categories.length).padStart(2, "0")}`;
+      $("ceremony-nom-title").textContent = cat.title;
+
+      const hasFirstTie = (groups.find(([p]) => p === 1)?.[1].length || 0) > 1;
+      const missingSecond = !groups.some(([p]) => p === 2);
+      if (hasFirstTie && missingSecond) {
+        $("ceremony-note").textContent = "В этой номинации ничья за 1 место — 2-го места нет!";
+      } else if (!groups.some(([p]) => p === 3)) {
+        const secondCount = groups.find(([p]) => p === 2)?.[1].length || 0;
+        $("ceremony-note").textContent = secondCount > 1
+          ? `В этой номинации ничья за 2 место (${secondCount} финалиста) — раскрытие идёт 2 → 1.`
+          : "";
+      } else {
+        $("ceremony-note").textContent = "Раскрытие по порядку: 3 место → 2 место → 1 место.";
+      }
+
+      slotsWrap.replaceChildren();
+      for (const [place, rows] of groups) {
+        const isShown = revealed.has(place);
+        const isTie = rows.length > 1;
+
+        if (!isShown) {
+          const locked = el("div", `rank-slot place-${place} is-locked`);
+          locked.append(
+            el("span", "locked-text", `🔒 ${place} место скрыто`),
+            el("span", "rank-votes-tag", "Ждёт раскрытия")
+          );
+          slotsWrap.append(locked);
+          continue;
+        }
+
+        const slot = el("div", `rank-slot place-${place} is-revealed`);
+        const head = el("div", "rank-head");
+        head.append(
+          el("span", "rank-badge", placeLabel(place, isTie)),
+          el("span", "rank-votes-tag", isTie ? `по ${pluralVotes(rows[0].votes)}` : pluralVotes(rows[0].votes))
+        );
+
+        const members = el("div", "rank-members");
+        for (const row of rows) {
+          const nom = findNominee(cat.id, row.candidate);
+          const card = el("div", "winner-card");
+          card.append(
+            buildCeremonyAvatar(nom, row.candidate),
+            el("div", "winner-name", row.candidate),
+            el("div", "winner-votes", pluralVotes(row.votes))
+          );
+          members.append(card);
+        }
+
+        slot.append(head, members);
+        slotsWrap.append(slot);
+      }
+
+      const nextPlace = revealOrder.find(p => !revealed.has(p));
+      const revealBtn = $("ceremony-reveal");
+      revealBtn.classList.toggle("is-gold", nextPlace === 1);
+      if (nextPlace !== undefined) {
+        revealBtn.textContent = nextPlace === 1
+          ? "👑 Раскрыть 1 место!"
+          : `Открыть ${nextPlace} место`;
+      } else if (ceremonyIndex < categories.length - 1) {
+        revealBtn.textContent = "Следующая номинация →";
+      } else {
+        revealBtn.textContent = "🏆 Открыть все итоги";
+      }
+
+      $("ceremony-prev").disabled = ceremonyIndex === 0;
+      $("ceremony-next").disabled = ceremonyIndex === categories.length - 1;
+      $("ceremony-reveal-all").disabled = nextPlace === undefined;
+      $("ceremony-reset").disabled = revealed.size === 0;
+    }
+
+    function revealNextStep() {
+      const cat = categories[ceremonyIndex];
+      const revealOrder = getRevealOrder(cat.id);
+      const revealed = revealedByCat.get(cat.id);
+      const nextPlace = revealOrder.find(p => !revealed.has(p));
+
+      if (nextPlace !== undefined) {
+        revealed.add(nextPlace);
+        if (nextPlace === 1) {
+          playIceSound("vote");
+          launchConfetti();
+        } else {
+          playIceSound("open");
+        }
+        renderCeremony();
+      } else if (ceremonyIndex < categories.length - 1) {
+        ceremonyIndex += 1;
+        playIceSound("tick");
+        renderCeremony();
+      } else {
+        setResultsMode("podium");
+      }
+    }
+
+    function setResultsMode(mode) {
+      resultsMode = mode;
+      const isCeremony = mode === "ceremony";
+      $("mode-ceremony").classList.toggle("is-active", isCeremony);
+      $("mode-ceremony").setAttribute("aria-selected", String(isCeremony));
+      $("mode-podium").classList.toggle("is-active", !isCeremony);
+      $("mode-podium").setAttribute("aria-selected", String(!isCeremony));
+      $("ceremony-view").hidden = !isCeremony;
+      $("podium-view").hidden = isCeremony;
+      if (!isCeremony) renderPodiumOverview();
+    }
+
+    $("mode-ceremony").addEventListener("click", () => { playIceSound("tick"); setResultsMode("ceremony"); });
+    $("mode-podium").addEventListener("click", () => { playIceSound("tick"); setResultsMode("podium"); });
+
+    $("ceremony-reveal").addEventListener("click", revealNextStep);
+    $("ceremony-reveal-all").addEventListener("click", () => {
+      const cat = categories[ceremonyIndex];
+      const revealed = revealedByCat.get(cat.id);
+      const hadFirst = revealed.has(1);
+      getRevealOrder(cat.id).forEach(p => revealed.add(p));
+      playIceSound("vote");
+      if (!hadFirst) launchConfetti();
+      renderCeremony();
+    });
+    $("ceremony-reset").addEventListener("click", () => {
+      revealedByCat.get(categories[ceremonyIndex].id).clear();
+      playIceSound("tick");
+      renderCeremony();
+    });
+    $("ceremony-prev").addEventListener("click", () => {
+      if (ceremonyIndex > 0) { ceremonyIndex -= 1; playIceSound("tick"); renderCeremony(); }
+    });
+    $("ceremony-next").addEventListener("click", () => {
+      if (ceremonyIndex < categories.length - 1) { ceremonyIndex += 1; playIceSound("tick"); renderCeremony(); }
+    });
+
+    /* Рендер сетки всех итогов сразу */
+    function renderPodiumOverview() {
+      const wrap = $("podium-view");
+      wrap.replaceChildren();
+
+      for (const cat of categories) {
+        const card = el("article", "podium-card");
+        const head = el("div", "podium-card-head");
+        const iconBox = el("div", "podium-cat-icon");
+        iconBox.innerHTML = icons[cat.id] || "";
+        head.append(iconBox, el("h3", "", cat.title));
+
+        const rowsWrap = el("div", "podium-rows");
+        const groups = getPlacesGrouped(cat.id);
+        for (const [place, items] of groups) {
+          const isTie = items.length > 1;
+          for (const item of items) {
+            const nom = findNominee(cat.id, item.candidate);
+            const row = el("div", `podium-row place-${place}`);
+            const badge = el("div", "podium-mini-rank", place === 1 ? "1" : place === 2 ? "2" : "3");
+            const info = el("div", "podium-row-info");
+            info.append(
+              el("div", "podium-row-name", item.candidate),
+              el("div", "podium-row-sub", place === 1 ? (isTie ? "Победитель · Ничья" : "Победитель") : (isTie ? `${place} место · Ничья` : `${place} место`))
+            );
+            row.append(
+              badge,
+              buildMiniAvatar(nom, item.candidate),
+              info,
+              el("span", "podium-votes", pluralVotes(item.votes))
+            );
+            rowsWrap.append(row);
+          }
+        }
+
+        card.append(head, rowsWrap);
+        wrap.append(card);
+      }
     }
 
     /* Генератор карточки выбора пользователя (PNG) */
@@ -1702,9 +2771,7 @@
     function fitText(ctx, text, maxWidth) {
       if (ctx.measureText(text).width <= maxWidth) return text;
       let t = text;
-      while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) {
-        t = t.slice(0, -1);
-      }
+      while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) t = t.slice(0, -1);
       return t + "…";
     }
 
@@ -1713,7 +2780,6 @@
       const W = ballotCanvas.width;
       const H = ballotCanvas.height;
 
-      // Фон
       const bg = ctx.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, "#08192e");
       bg.addColorStop(0.45, "#050d1a");
@@ -1727,13 +2793,11 @@
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, 650);
 
-      // Внешняя рамка
       drawRoundRect(ctx, 28, 28, W - 56, H - 56, 32);
       ctx.strokeStyle = "rgba(186, 230, 253, 0.38)";
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Бейдж DZR-WORLD
       ctx.fillStyle = "rgba(6, 14, 26, 0.9)";
       drawRoundRect(ctx, W / 2 - 125, 58, 250, 40, 20);
       ctx.fill();
@@ -1746,7 +2810,6 @@
       ctx.textAlign = "center";
       ctx.fillText("DZR-WORLD", W / 2, 85);
 
-      // Заголовок DZR SLAY
       ctx.fillStyle = "#ffffff";
       ctx.font = "italic 900 78px Montserrat, sans-serif";
       ctx.fillText("DZR SLAY", W / 2, 165);
@@ -1760,7 +2823,6 @@
       ctx.font = "700 22px Montserrat, sans-serif";
       ctx.fillText(`МОЙ ВЫБОР · ${voterName.toUpperCase()}`, W / 2, 206);
 
-      // Список номинаций
       const startY = 246;
       const rowH = 118;
       const rowGap = 14;
@@ -1780,7 +2842,6 @@
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Аватарка(и) слева
         const avSize = 74;
         const avY = y + (rowH - avSize) / 2;
         let textLeftX = cardX + 112;
@@ -1792,12 +2853,8 @@
             ctx.save();
             drawRoundRect(ctx, ax, avY + 4, 66, 66, 15);
             ctx.clip();
-            if (img) {
-              ctx.drawImage(img, ax, avY + 4, 66, 66);
-            } else {
-              ctx.fillStyle = "#132847";
-              ctx.fillRect(ax, avY + 4, 66, 66);
-            }
+            if (img) ctx.drawImage(img, ax, avY + 4, 66, 66);
+            else { ctx.fillStyle = "#132847"; ctx.fillRect(ax, avY + 4, 66, 66); }
             ctx.restore();
             drawRoundRect(ctx, ax, avY + 4, 66, 66, 15);
             ctx.strokeStyle = "#7dd3fc";
@@ -1811,9 +2868,8 @@
           ctx.save();
           drawRoundRect(ctx, ax, avY, avSize, avSize, 16);
           ctx.clip();
-          if (img) {
-            ctx.drawImage(img, ax, avY, avSize, avSize);
-          } else {
+          if (img) ctx.drawImage(img, ax, avY, avSize, avSize);
+          else {
             ctx.fillStyle = "#10223d";
             ctx.fillRect(ax, avY, avSize, avSize);
             ctx.fillStyle = "#7dd3fc";
@@ -1828,7 +2884,6 @@
           ctx.stroke();
         }
 
-        // Текст номинации и выбранного кандидата
         ctx.textAlign = "left";
         ctx.fillStyle = "#7dd3fc";
         ctx.font = "700 16px Montserrat, sans-serif";
@@ -1837,25 +2892,24 @@
         const maxTextW = cardX + cardW - textLeftX - 24;
         ctx.fillStyle = chosenName ? "#ffffff" : "#64748b";
         ctx.font = chosenName ? "800 26px Montserrat, sans-serif" : "600 21px Montserrat, sans-serif";
-        const displayChoice = chosenName ? fitText(ctx, chosenName, maxTextW) : "Голос не отдан";
-        ctx.fillText(displayChoice, textLeftX, y + 76);
+        ctx.fillText(chosenName ? fitText(ctx, chosenName, maxTextW) : "Голос не отдан", textLeftX, y + 76);
       }
 
-      // Подвал карточки
       ctx.textAlign = "center";
       ctx.fillStyle = "#8ea9c9";
       ctx.font = "700 17px Montserrat, sans-serif";
       ctx.fillText("Сайт спроектирован Kamizchuk.", W / 2, H - 44);
     }
 
-    $("open-ballot")?.addEventListener("click", async () => {
+    async function openBallotModal() {
       if (votes.size === 0) return;
       playIceSound("open");
       await renderBallotCard();
-      if (ballotModal && typeof ballotModal.showModal === "function") {
-        ballotModal.showModal();
-      }
-    });
+      if (ballotModal && typeof ballotModal.showModal === "function") ballotModal.showModal();
+    }
+
+    $("open-ballot")?.addEventListener("click", openBallotModal);
+    $("results-open-ballot")?.addEventListener("click", openBallotModal);
 
     $("ballot-close")?.addEventListener("click", () => {
       playIceSound("tick");
@@ -1884,6 +2938,7 @@
       }
     });
 
+    /* Карусель номинаций (архив) */
     function setIndex(nextIndex) {
       const total = categories.length;
       activeIndex = ((nextIndex % total) + total) % total;
@@ -1900,18 +2955,14 @@
       render();
     }
 
-    /* Инициализация элементов карусели и точек */
     categories.forEach((category, i) => {
       const item = el("div", "carousel-item");
       const iconWrap = el("div", "carousel-icon");
       iconWrap.innerHTML = icons[category.id] || "";
       const title = el("div", "carousel-title", category.title);
       const tag = el("div", "carousel-vote-tag");
-
       item.append(iconWrap, title, tag);
-      item.addEventListener("click", () => {
-        if (i !== activeIndex) setIndex(i);
-      });
+      item.addEventListener("click", () => { if (i !== activeIndex) setIndex(i); });
       stage.append(item);
 
       const dot = el("button", "carousel-dot");
@@ -1926,91 +2977,41 @@
     $("prev-cand").addEventListener("click", () => setCandPage(candPage - 1));
     $("next-cand").addEventListener("click", () => setCandPage(candPage + 1));
 
-    /* Поддержка свайпов на телефоне и стрелок клавиатуры */
     let touchStartX = 0;
-    stage.addEventListener("touchstart", e => {
-      touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
+    stage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
     stage.addEventListener("touchend", e => {
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 42) {
-        setIndex(activeIndex + (dx < 0 ? 1 : -1));
-      }
+      if (Math.abs(dx) > 42) setIndex(activeIndex + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
     let candTouchStartX = 0;
-    grid.addEventListener("touchstart", e => {
-      candTouchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
+    grid.addEventListener("touchstart", e => { candTouchStartX = e.changedTouches[0].clientX; }, { passive: true });
     grid.addEventListener("touchend", e => {
       const dx = e.changedTouches[0].clientX - candTouchStartX;
-      if (Math.abs(dx) > 48) {
-        setCandPage(candPage + (dx < 0 ? 1 : -1));
-      }
+      if (Math.abs(dx) > 48) setCandPage(candPage + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
     document.addEventListener("keydown", e => {
-      if (modal?.open) return;
-      if (e.key === "ArrowLeft") setIndex(activeIndex - 1);
-      if (e.key === "ArrowRight") setIndex(activeIndex + 1);
+      if (ballotModal?.open) return;
+      const tag = document.activeElement?.tagName;
+      if (activeTab === "results" && resultsMode === "ceremony") {
+        if (e.key === "ArrowLeft" && ceremonyIndex > 0) {
+          ceremonyIndex -= 1;
+          playIceSound("tick");
+          renderCeremony();
+        } else if (e.key === "ArrowRight" && ceremonyIndex < categories.length - 1) {
+          ceremonyIndex += 1;
+          playIceSound("tick");
+          renderCeremony();
+        } else if ((e.key === " " || e.key === "Enter") && tag !== "BUTTON" && tag !== "A") {
+          e.preventDefault();
+          revealNextStep();
+        }
+      } else if (activeTab === "nominations") {
+        if (e.key === "ArrowLeft") setIndex(activeIndex - 1);
+        if (e.key === "ArrowRight") setIndex(activeIndex + 1);
+      }
     });
-
-    /* Модальное окно подтверждения голоса */
-    function askConfirmation(category, nominee) {
-      return new Promise((resolve) => {
-        if (!modal || typeof modal.showModal !== "function") {
-          resolve(confirm(`Отдать голос за ${nominee.name}?
-Номинация: ${category.title}
-Изменить голос нельзя.`));
-          return;
-        }
-        $("modal-category").textContent = category.title;
-        $("modal-title").textContent = nominee.name;
-        $("modal-text").textContent = "Ты уверен? В каждой номинации доступен только один голос, изменить выбор после подтверждения будет нельзя.";
-
-        const modalPhoto = $("modal-photo");
-        const modalDuo = $("modal-duo-photos");
-        modalDuo.replaceChildren();
-        modalDuo.classList.remove("visible");
-
-        if (Array.isArray(nominee.photos) && nominee.photos.length) {
-          modalPhoto.removeAttribute("src");
-          modalPhoto.classList.remove("visible");
-          for (const src of nominee.photos) {
-            const img = document.createElement("img");
-            img.src = encodeURI(src);
-            img.alt = nominee.name;
-            modalDuo.append(img);
-          }
-          modalDuo.classList.add("visible");
-        } else if (nominee.photo) {
-          modalPhoto.src = encodeURI(nominee.photo);
-          modalPhoto.alt = nominee.name;
-          modalPhoto.classList.add("visible");
-        } else {
-          modalPhoto.removeAttribute("src");
-          modalPhoto.classList.remove("visible");
-        }
-
-        const onConfirm = () => cleanup(true);
-        const onCancel = () => cleanup(false);
-        const onClose = () => cleanup(false);
-
-        function cleanup(result) {
-          $("modal-confirm").removeEventListener("click", onConfirm);
-          $("modal-cancel").removeEventListener("click", onCancel);
-          modal.removeEventListener("close", onClose);
-          if (modal.open) modal.close();
-          resolve(result);
-        }
-
-        $("modal-confirm").addEventListener("click", onConfirm);
-        $("modal-cancel").addEventListener("click", onCancel);
-        modal.addEventListener("close", onClose);
-        playIceSound("open");
-        modal.showModal();
-      });
-    }
 
     function render() {
       const total = categories.length;
@@ -2025,34 +3026,31 @@
       const ballotProgress = $("ballot-progress");
       const openBallotBtn = $("open-ballot");
       if (ballotProgress) {
-        ballotProgress.innerHTML = `Выбрано номинаций: <strong>${votes.size} из ${total}</strong>`;
+        ballotProgress.innerHTML = `Твоих голосов в архиве: <strong>${votes.size} из ${total}</strong>`;
       }
       if (openBallotBtn) {
         openBallotBtn.disabled = votes.size === 0;
       }
 
-      /* Обновляем счётчик 01 / 09 */
-      const curStr = String(activeIndex + 1).padStart(2, "0");
-      const totStr = String(total).padStart(2, "0");
-      counter.innerHTML = `<strong>${curStr}</strong> / ${totStr}`;
+      const resBanner = $("results-ballot-banner");
+      if (resBanner) {
+        resBanner.hidden = !(user && votes.size > 0);
+        $("results-ballot-text").innerHTML = `Ты отдал <strong>${votes.size} из ${total}</strong> голосов. Можно открыть и скачать свой бюллетень в PNG.`;
+      }
 
-      /* Позиционируем карточки в карусели */
+      counter.innerHTML = `<strong>${String(activeIndex + 1).padStart(2, "0")}</strong> / ${String(total).padStart(2, "0")}`;
+
       [...stage.children].forEach((item, i) => {
         const cat = categories[i];
         const hasVote = votes.has(cat.id);
         item.classList.remove("is-center", "is-prev", "is-next", "is-hidden-left", "is-hidden-right");
-
-        if (i === activeIndex) {
-          item.classList.add("is-center");
-        } else if (i === prevIdx) {
-          item.classList.add("is-prev");
-        } else if (i === nextIdx) {
-          item.classList.add("is-next");
-        } else {
+        if (i === activeIndex) item.classList.add("is-center");
+        else if (i === prevIdx) item.classList.add("is-prev");
+        else if (i === nextIdx) item.classList.add("is-next");
+        else {
           const diff = (i - activeIndex + total) % total;
           item.classList.add(diff > total / 2 ? "is-hidden-left" : "is-hidden-right");
         }
-
         const tag = item.querySelector(".carousel-vote-tag");
         if (tag) {
           tag.classList.toggle("has-vote", hasVote);
@@ -2060,13 +3058,11 @@
         }
       });
 
-      /* Обновляем точки навигации */
       [...dotsWrap.children].forEach((dot, i) => {
         dot.setAttribute("aria-current", String(i === activeIndex));
         dot.classList.toggle("voted", votes.has(categories[i].id));
       });
 
-      /* Рендер витрины кандидатов (по 3 участника на страницу) */
       const picked = votes.get(active.id);
       const list = nomineesByCategory[active.id] || [];
       grid.replaceChildren();
@@ -2075,21 +3071,16 @@
       if (list.length === 0) {
         candControls.classList.add("hidden");
         candDots.classList.add("hidden");
-        const empty = el("div", "empty-state", "Список номинантов в этой категории скоро появится.");
-        grid.append(empty);
+        grid.append(el("div", "empty-state", "Список номинантов в этой категории пуст."));
         return;
       }
 
       const totalPages = Math.max(1, Math.ceil(list.length / CANDS_PER_PAGE));
       if (candPage >= totalPages) candPage = 0;
 
-      const showPagination = totalPages > 1;
-      candControls.classList.toggle("hidden", !showPagination);
-      candDots.classList.toggle("hidden", !showPagination);
-
-      const pageCurStr = String(candPage + 1).padStart(2, "0");
-      const pageTotStr = String(totalPages).padStart(2, "0");
-      candCounter.innerHTML = `<strong>${pageCurStr}</strong> / ${pageTotStr}`;
+      candControls.classList.toggle("hidden", totalPages <= 1);
+      candDots.classList.toggle("hidden", totalPages <= 1);
+      candCounter.innerHTML = `<strong>${String(candPage + 1).padStart(2, "0")}</strong> / ${String(totalPages).padStart(2, "0")}`;
 
       for (let p = 0; p < totalPages; p++) {
         const dot = el("button", "carousel-dot");
@@ -2097,21 +3088,18 @@
         dot.setAttribute("aria-label", `Страница ${p + 1}`);
         dot.setAttribute("aria-current", String(p === candPage));
         const pageSlice = list.slice(p * CANDS_PER_PAGE, (p + 1) * CANDS_PER_PAGE);
-        if (picked && pageSlice.some(n => n.name === picked)) {
-          dot.classList.add("voted");
-        }
+        if (picked && pageSlice.some(n => n.name === picked)) dot.classList.add("voted");
         dot.addEventListener("click", () => setCandPage(p));
         candDots.append(dot);
       }
 
       const visibleNominees = list.slice(candPage * CANDS_PER_PAGE, (candPage + 1) * CANDS_PER_PAGE);
-
       for (const nominee of visibleNominees) {
         const name = nominee.name;
         const chosen = picked === name;
         const card = el("button", "candidate" + (chosen ? " chosen" : ""));
         card.type = "button";
-        card.disabled = busy || !user || !votesLoaded || picked !== undefined;
+        card.disabled = VOTING_CLOSED || busy || !user || !votesLoaded || picked !== undefined;
 
         const frame = el("div", "cand-avatar-frame");
         if (Array.isArray(nominee.photos) && nominee.photos.length) {
@@ -2121,25 +3109,19 @@
           nominee.photos.forEach((src, idx) => {
             const member = el("div", "duo-member");
             const inner = el("div", "duo-member-inner");
-            const fallbackLabel = (parts[idx] || name).slice(0, 2).toUpperCase();
+            const fb = (parts[idx] || name).slice(0, 2).toUpperCase();
             if (src) {
               const img = document.createElement("img");
               img.src = encodeURI(src);
               img.alt = parts[idx] || name;
               img.loading = "lazy";
-              img.onerror = () => {
-                img.remove();
-                inner.textContent = fallbackLabel;
-              };
+              img.onerror = () => { img.remove(); inner.textContent = fb; };
               inner.append(img);
-            } else {
-              inner.textContent = fallbackLabel;
-            }
+            } else inner.textContent = fb;
             member.append(inner);
             pair.append(member);
           });
-          const badge = el("span", "duo-badge", "❄");
-          pair.append(badge);
+          pair.append(el("span", "duo-badge", "❄"));
           frame.append(pair);
         } else {
           const avatar = el("div", "cand-avatar");
@@ -2148,30 +3130,19 @@
             img.src = encodeURI(nominee.photo);
             img.alt = name;
             img.loading = "lazy";
-            img.onerror = () => {
-              img.remove();
-              avatar.textContent = name.slice(0, 2).toUpperCase();
-            };
+            img.onerror = () => { img.remove(); avatar.textContent = name.slice(0, 2).toUpperCase(); };
             avatar.append(img);
-          } else {
-            avatar.textContent = name.slice(0, 2).toUpperCase();
-          }
+          } else avatar.textContent = name.slice(0, 2).toUpperCase();
           frame.append(avatar);
         }
 
         const info = el("div", "cand-info");
-        const label = el("strong", "", name);
-        const pill = el("span", "cand-pill",
-          chosen ? "❄ Твой голос"
-          : picked !== undefined ? "Голос уже отдан"
-          : (!user && !authBusy) ? "Нужен вход через Discord"
-          : busy ? "Загрузка…"
-          : !votesLoaded ? "Голоса не загружены"
-          : "Отдать голос"
+        info.append(
+          el("strong", "", name),
+          el("span", "cand-pill", chosen ? "❄ Твой голос" : "Голосование закрыто")
         );
-        info.append(label, pill);
         card.append(frame, info);
-        card.addEventListener("click", () => castVote(active, nominee));
+        card.addEventListener("click", () => castVote());
         grid.append(card);
       }
     }
@@ -2194,54 +3165,9 @@
       votesLoaded = true;
     }
 
-    async function castVote(category, nominee) {
-      if (busy || !user || !votesLoaded || votes.has(category.id)) return;
-      const ok = await askConfirmation(category, nominee);
-      if (!ok) return;
-
-      const name = nominee.name;
-      busy = true;
-      render();
-      status.textContent = "Сохраняем голос…";
-
-      try {
-        const { data, error: sessionError } = await db.auth.getSession();
-        if (sessionError) throw sessionError;
-        if (!data.session) {
-          setUser(null);
-          status.textContent = "Сессия Discord закончилась. Войди снова через кнопку справа вверху.";
-          return;
-        }
-        if (data.session.user.id !== user.id) {
-          setUser(data.session);
-          await loadVotes();
-          status.textContent = "Аккаунт изменился. Проверь свой выбор и нажми на карточку ещё раз.";
-          return;
-        }
-
-        const { error } = await db.from("dzr_votes")
-          .insert({ category: category.id, candidate: name });
-        if (error) throw error;
-
-        votes.set(category.id, name);
-        playIceSound("vote");
-        status.textContent = `Голос за ${name} принят. Номинация: «${category.title}».`;
-      } catch (error) {
-        if (error.code === "23505") {
-          try {
-            await loadVotes();
-            status.textContent = `В номинации «${category.title}» голос уже отдан.`;
-          } catch {
-            status.textContent = "Голос уже отдан. Обнови страницу, чтобы увидеть свой выбор.";
-          }
-        } else if (error.code === "42501") {
-          status.textContent = "Вход выполнен, но Supabase не разрешил записать голос. Нужно проверить RLS-политику.";
-        } else {
-          status.textContent = "Не удалось подтвердить запись голоса. Обнови страницу и проверь, появился ли «Твой голос».";
-        }
-      } finally {
-        busy = false;
-        render();
+    async function castVote() {
+      if (VOTING_CLOSED) {
+        status.textContent = "Голосование завершено 30 декабря в 20:00 (МСК). Новые голоса больше не принимаются.";
       }
     }
 
@@ -2257,14 +3183,13 @@
           const { error } = await db.auth.signOut({ scope: "local" });
           if (error) throw error;
           setUser(null);
-          status.textContent = "Войди через Discord, чтобы проголосовать.";
+          status.textContent = "Голосование завершено. Войди через Discord, чтобы посмотреть и скачать свой бюллетень.";
         } else {
           if (location.origin !== new URL(SITE_URL).origin) {
             location.assign(SITE_URL);
             leaving = true;
             return;
           }
-
           status.textContent = "Открываем Discord…";
           const { data, error } = await db.auth.signInWithOAuth({
             provider: "discord",
@@ -2298,10 +3223,19 @@
     }
 
     async function start() {
+      const initialHash = location.hash.slice(1);
+      if (["results", "nominations", "about"].includes(initialHash)) {
+        switchTab(initialHash, false);
+      } else {
+        switchTab("results", false);
+      }
+
+      renderCeremony();
       render();
+
       try {
         if (location.protocol === "file:") {
-          status.textContent = "Это локальный предпросмотр. Для входа через Discord открой опубликованный сайт.";
+          status.textContent = "Голосование завершено. Для просмотра личного бюллетеня открой опубликованный сайт.";
           return;
         }
 
@@ -2333,9 +3267,8 @@
         if (code) {
           const { data, error } = await db.auth.exchangeCodeForSession(code);
           clearCallback();
-
           if (error || !data.session) {
-            status.textContent = "Не удалось завершить вход. Начни вход заново с сайта и закончи его в той же вкладке.";
+            status.textContent = "Не удалось завершить вход. Попробуй войти снова.";
             return;
           }
         }
@@ -2345,18 +3278,16 @@
         setUser(data.session);
 
         if (!user) {
-          status.textContent = code
-            ? "Вход не сохранился. Разреши браузеру сохранять данные сайта и попробуй снова."
-            : "Войди через Discord, чтобы проголосовать.";
+          status.textContent = "Голосование завершено. Войди через Discord, чтобы посмотреть и скачать свой бюллетень.";
           return;
         }
 
         await loadVotes();
-        status.textContent = `Вход выполнен. Твоих голосов: ${votes.size} из ${categories.length}.`;
+        status.textContent = `Голосование завершено. Твоих голосов в архиве: ${votes.size} из ${categories.length}.`;
       } catch {
         status.textContent = user
           ? "Вход выполнен, но голоса не загрузились. Обнови страницу."
-          : "Не удалось проверить вход. Обнови страницу и попробуй снова.";
+          : "Голосование завершено. Не удалось проверить вход — обнови страницу.";
       } finally {
         busy = false;
         render();
@@ -2392,13 +3323,9 @@
         const dt = previous === null ? 0 : Math.min(time - previous, 32);
         previous = time;
         ctx.clearRect(0, 0, width, height);
-
         for (const f of flakes) {
           f.y += f.speed * dt;
-          if (f.y > 1.02) {
-            f.y = -0.02;
-            f.x = Math.random();
-          }
+          if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
           const sway = Math.sin(time / 2200 + f.x * 12) * 14 * f.drift;
           ctx.fillStyle = `rgba(210, 240, 255, ${f.alpha})`;
           ctx.beginPath();
@@ -2422,43 +3349,8 @@
       reduced.addEventListener("change", sync);
     }
 
-
-    /* Обратный отсчёт до 30 декабря 20:00 (МСК, UTC+3) */
-    function initCountdown() {
-      const target = new Date("2026-12-30T20:00:00+03:00").getTime();
-      const dEl = $("cd-days"), hEl = $("cd-hours"), mEl = $("cd-mins"), sEl = $("cd-secs");
-      const labelEl = $("countdown-label");
-      if (!dEl || !hEl || !mEl || !sEl) return;
-
-      function tick() {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          dEl.textContent = "00";
-          hEl.textContent = "00";
-          mEl.textContent = "00";
-          sEl.textContent = "00";
-          if (labelEl) labelEl.textContent = "Голосование завершено · Итоги DZR SLAY";
-          return;
-        }
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-
-        dEl.textContent = String(days).padStart(2, "0");
-        hEl.textContent = String(hours).padStart(2, "0");
-        mEl.textContent = String(mins).padStart(2, "0");
-        sEl.textContent = String(secs).padStart(2, "0");
-      }
-
-      tick();
-      setInterval(tick, 1000);
-    }
-
     start();
     initSnow();
-    initCountdown();
   </script>
 </body>
 </html>
